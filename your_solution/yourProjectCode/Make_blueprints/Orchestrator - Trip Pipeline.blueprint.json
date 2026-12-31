@@ -1,0 +1,3027 @@
+{
+    "name": "Orchestrator - Trip Pipeline",
+    "flow": [
+        {
+            "id": 1,
+            "module": "gateway:CustomWebHook",
+            "version": 1,
+            "parameters": {
+                "hook": 4385867,
+                "maxResults": 1
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": -365,
+                    "y": -7
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "8eca56f13467789f"
+                },
+                "restore": {
+                    "parameters": {
+                        "hook": {
+                            "data": {
+                                "editable": "true"
+                            },
+                            "label": "My gateway-webhook webhook"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "hook",
+                        "type": "hook:gateway-webhook",
+                        "label": "Webhook",
+                        "required": true
+                    },
+                    {
+                        "name": "maxResults",
+                        "type": "number",
+                        "label": "Maximum number of results"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "run_id",
+                        "type": "text"
+                    },
+                    {
+                        "name": "scenario_id",
+                        "type": "text"
+                    },
+                    {
+                        "name": "title",
+                        "type": "text"
+                    },
+                    {
+                        "name": "story",
+                        "type": "text"
+                    },
+                    {
+                        "name": "today",
+                        "type": "text"
+                    },
+                    {
+                        "name": "trip",
+                        "spec": [
+                            {
+                                "name": "start_date",
+                                "type": "text"
+                            },
+                            {
+                                "name": "end_date",
+                                "type": "text"
+                            },
+                            {
+                                "name": "origin",
+                                "type": "text"
+                            },
+                            {
+                                "name": "note",
+                                "type": "text"
+                            }
+                        ],
+                        "type": "collection"
+                    },
+                    {
+                        "name": "group_budget_ils",
+                        "type": "number"
+                    },
+                    {
+                        "name": "abroad_only",
+                        "type": "boolean"
+                    },
+                    {
+                        "name": "currency",
+                        "type": "text"
+                    },
+                    {
+                        "name": "destinations_allowed",
+                        "spec": {
+                            "type": "text"
+                        },
+                        "type": "array"
+                    },
+                    {
+                        "name": "travelers",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "name": "id",
+                                    "type": "text"
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "text"
+                                },
+                                {
+                                    "name": "passport_expires",
+                                    "type": "text"
+                                },
+                                {
+                                    "name": "max_steps",
+                                    "type": "number"
+                                },
+                                {
+                                    "name": "dietary",
+                                    "type": "array"
+                                },
+                                {
+                                    "name": "personal_budget_ils",
+                                    "type": "number"
+                                },
+                                {
+                                    "name": "wishes",
+                                    "spec": {
+                                        "type": "text"
+                                    },
+                                    "type": "array"
+                                },
+                                {
+                                    "name": "notes",
+                                    "type": "text"
+                                }
+                            ],
+                            "type": "collection"
+                        },
+                        "type": "array"
+                    },
+                    {
+                        "name": "budget_caps",
+                        "spec": [
+                            {
+                                "name": "group_max",
+                                "type": "number"
+                            },
+                            {
+                                "name": "per_traveler",
+                                "spec": [
+                                    {
+                                        "name": "ran",
+                                        "type": "number"
+                                    }
+                                ],
+                                "type": "collection"
+                            }
+                        ],
+                        "type": "collection"
+                    },
+                    {
+                        "name": "max_retries",
+                        "type": "number"
+                    },
+                    {
+                        "name": "scenario_json",
+                        "type": "text"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 8,
+            "module": "google-drive:getAFile",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": null
+            },
+            "mapper": {
+                "file": "/YOUR_FOLDER_ID/YOUR_FILE_ID",
+                "select": "value",
+                "destination": "drive",
+                "formatDrawings": "image/jpeg",
+                "formatDocuments": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "formatSpreadsheets": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "formatPresentations": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            },
+            "metadata": {
+                "designer": {
+                    "x": -47,
+                    "y": -9
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "3f81a37ee38d1000"
+                },
+                "restore": {
+                    "expect": {
+                        "file": {
+                            "path": [
+                                "בסיס נתונים לסוכן ראשי ",
+                                "rules.json"
+                            ]
+                        },
+                        "select": {
+                            "label": "Select from the list"
+                        },
+                        "destination": {
+                            "label": "My Drive"
+                        },
+                        "formatDrawings": {
+                            "label": "JPEG"
+                        },
+                        "formatDocuments": {
+                            "label": "MS Word Document"
+                        },
+                        "formatSpreadsheets": {
+                            "label": "MS Excel"
+                        },
+                        "formatPresentations": {
+                            "label": "MS PowerPoint"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-drive"
+                            },
+                            "label": "Google Drive connection"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-restricted,google-drive",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select",
+                        "type": "select",
+                        "label": "Enter a File ID",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "map",
+                                "value"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatDocuments",
+                        "type": "select",
+                        "label": "Convert Google Documents Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                                "application/pdf",
+                                "application/vnd.oasis.opendocument.text",
+                                "text/html",
+                                "text/plain",
+                                "application/rtf",
+                                "text/markdown"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatSpreadsheets",
+                        "type": "select",
+                        "label": "Convert Google Spreadsheets Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                "application/x-vnd.oasis.opendocument.spreadsheet",
+                                "application/pdf",
+                                "text/csv"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatPresentations",
+                        "type": "select",
+                        "label": "Convert Google Slides Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                                "application/pdf"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatDrawings",
+                        "type": "select",
+                        "label": "Convert Google Drawings Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "image/jpeg",
+                                "image/png",
+                                "image/svg+xml",
+                                "application/pdf"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "destination",
+                        "type": "select",
+                        "label": "Choose a Drive",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "file",
+                        "type": "file",
+                        "label": "File ID",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 9,
+            "module": "google-drive:getAFile",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": null
+            },
+            "mapper": {
+                "file": "/YOUR_FOLDER_ID/YOUR_FILE_ID",
+                "select": "value",
+                "destination": "drive",
+                "formatDrawings": "image/jpeg",
+                "formatDocuments": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "formatSpreadsheets": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "formatPresentations": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 238,
+                    "y": -6
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "335e33bfeead85a"
+                },
+                "restore": {
+                    "expect": {
+                        "file": {
+                            "path": [
+                                "בסיס נתונים לסוכן ראשי ",
+                                "transport.json"
+                            ]
+                        },
+                        "select": {
+                            "label": "Select from the list"
+                        },
+                        "destination": {
+                            "label": "My Drive"
+                        },
+                        "formatDrawings": {
+                            "label": "JPEG"
+                        },
+                        "formatDocuments": {
+                            "label": "MS Word Document"
+                        },
+                        "formatSpreadsheets": {
+                            "label": "MS Excel"
+                        },
+                        "formatPresentations": {
+                            "label": "MS PowerPoint"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-drive"
+                            },
+                            "label": "Google Drive connection"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-restricted,google-drive",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select",
+                        "type": "select",
+                        "label": "Enter a File ID",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "map",
+                                "value"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatDocuments",
+                        "type": "select",
+                        "label": "Convert Google Documents Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                                "application/pdf",
+                                "application/vnd.oasis.opendocument.text",
+                                "text/html",
+                                "text/plain",
+                                "application/rtf",
+                                "text/markdown"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatSpreadsheets",
+                        "type": "select",
+                        "label": "Convert Google Spreadsheets Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                "application/x-vnd.oasis.opendocument.spreadsheet",
+                                "application/pdf",
+                                "text/csv"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatPresentations",
+                        "type": "select",
+                        "label": "Convert Google Slides Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                                "application/pdf"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatDrawings",
+                        "type": "select",
+                        "label": "Convert Google Drawings Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "image/jpeg",
+                                "image/png",
+                                "image/svg+xml",
+                                "application/pdf"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "destination",
+                        "type": "select",
+                        "label": "Choose a Drive",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "file",
+                        "type": "file",
+                        "label": "File ID",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 10,
+            "module": "google-drive:getAFile",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": null
+            },
+            "mapper": {
+                "file": "/YOUR_FOLDER_ID/YOUR_FILE_ID",
+                "select": "value",
+                "destination": "drive",
+                "formatDrawings": "image/jpeg",
+                "formatDocuments": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "formatSpreadsheets": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "formatPresentations": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 516,
+                    "y": 0
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "3292cbb3fb6b2d85"
+                },
+                "restore": {
+                    "expect": {
+                        "file": {
+                            "path": [
+                                "בסיס נתונים לסוכן ראשי ",
+                                "hotels.json"
+                            ]
+                        },
+                        "select": {
+                            "label": "Select from the list"
+                        },
+                        "destination": {
+                            "label": "My Drive"
+                        },
+                        "formatDrawings": {
+                            "label": "JPEG"
+                        },
+                        "formatDocuments": {
+                            "label": "MS Word Document"
+                        },
+                        "formatSpreadsheets": {
+                            "label": "MS Excel"
+                        },
+                        "formatPresentations": {
+                            "label": "MS PowerPoint"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-drive"
+                            },
+                            "label": "Google Drive connection"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-restricted,google-drive",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select",
+                        "type": "select",
+                        "label": "Enter a File ID",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "map",
+                                "value"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatDocuments",
+                        "type": "select",
+                        "label": "Convert Google Documents Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                                "application/pdf",
+                                "application/vnd.oasis.opendocument.text",
+                                "text/html",
+                                "text/plain",
+                                "application/rtf",
+                                "text/markdown"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatSpreadsheets",
+                        "type": "select",
+                        "label": "Convert Google Spreadsheets Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                "application/x-vnd.oasis.opendocument.spreadsheet",
+                                "application/pdf",
+                                "text/csv"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatPresentations",
+                        "type": "select",
+                        "label": "Convert Google Slides Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                                "application/pdf"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatDrawings",
+                        "type": "select",
+                        "label": "Convert Google Drawings Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "image/jpeg",
+                                "image/png",
+                                "image/svg+xml",
+                                "application/pdf"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "destination",
+                        "type": "select",
+                        "label": "Choose a Drive",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "file",
+                        "type": "file",
+                        "label": "File ID",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 11,
+            "module": "google-drive:getAFile",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": null
+            },
+            "mapper": {
+                "file": "/YOUR_FOLDER_ID/YOUR_FILE_ID",
+                "select": "value",
+                "destination": "drive",
+                "formatDrawings": "image/jpeg",
+                "formatDocuments": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "formatSpreadsheets": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "formatPresentations": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 804,
+                    "y": -7
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "ad9cccef19207898"
+                },
+                "restore": {
+                    "expect": {
+                        "file": {
+                            "path": [
+                                "בסיס נתונים לסוכן ראשי ",
+                                "activities.json"
+                            ]
+                        },
+                        "select": {
+                            "label": "Select from the list"
+                        },
+                        "destination": {
+                            "label": "My Drive"
+                        },
+                        "formatDrawings": {
+                            "label": "JPEG"
+                        },
+                        "formatDocuments": {
+                            "label": "MS Word Document"
+                        },
+                        "formatSpreadsheets": {
+                            "label": "MS Excel"
+                        },
+                        "formatPresentations": {
+                            "label": "MS PowerPoint"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-drive"
+                            },
+                            "label": "Google Drive connection"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-restricted,google-drive",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select",
+                        "type": "select",
+                        "label": "Enter a File ID",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "map",
+                                "value"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatDocuments",
+                        "type": "select",
+                        "label": "Convert Google Documents Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                                "application/pdf",
+                                "application/vnd.oasis.opendocument.text",
+                                "text/html",
+                                "text/plain",
+                                "application/rtf",
+                                "text/markdown"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatSpreadsheets",
+                        "type": "select",
+                        "label": "Convert Google Spreadsheets Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                "application/x-vnd.oasis.opendocument.spreadsheet",
+                                "application/pdf",
+                                "text/csv"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatPresentations",
+                        "type": "select",
+                        "label": "Convert Google Slides Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                                "application/pdf"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formatDrawings",
+                        "type": "select",
+                        "label": "Convert Google Drawings Files to Format",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "image/jpeg",
+                                "image/png",
+                                "image/svg+xml",
+                                "application/pdf"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "destination",
+                        "type": "select",
+                        "label": "Choose a Drive",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "file",
+                        "type": "file",
+                        "label": "File ID",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 12,
+            "module": "util:ComposeTransformer",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "value": "{\n  \"rules\": {{8.data}},\n  \"catalog\": {\n    \"transport\": {{9.data}},\n    \"hotels\": {{10.data}},\n    \"activities\": {{11.data}}\n  }\n}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1104,
+                    "y": -7
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "94f019b51ac8e805"
+                },
+                "restore": {},
+                "expect": [
+                    {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Text"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 13,
+            "module": "json:ParseJSON",
+            "version": 1,
+            "parameters": {
+                "type": ""
+            },
+            "mapper": {
+                "json": "{{12.value}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1404,
+                    "y": -7
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "bc253d30c971e06"
+                },
+                "restore": {
+                    "parameters": {
+                        "type": {
+                            "label": "Choose a data structure"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "type",
+                        "type": "udt",
+                        "label": "Data structure"
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "json",
+                        "type": "text",
+                        "label": "JSON string",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 17,
+            "module": "util:SetVariables",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "variables": [
+                    {
+                        "name": "retry_count",
+                        "value": "1"
+                    },
+                    {
+                        "name": "max_retries",
+                        "value": "3"
+                    },
+                    {
+                        "name": "revision_notes",
+                        "value": ""
+                    },
+                    {
+                        "name": "trace",
+                        "value": "[]"
+                    }
+                ]
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1704,
+                    "y": -7
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "188636362d1b2475"
+                },
+                "restore": {
+                    "expect": {
+                        "variables": {
+                            "items": [
+                                null,
+                                null,
+                                null,
+                                null
+                            ]
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "name": "variables",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Variable name",
+                                    "required": true
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "any",
+                                    "label": "Variable value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Variable"
+                        },
+                        "type": "array",
+                        "label": "Variables",
+                        "validate": {
+                            "unique": {
+                                "by": "name"
+                            },
+                            "minItems": 1
+                        }
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "retry_count",
+                        "type": "any",
+                        "label": "retry_count"
+                    },
+                    {
+                        "name": "max_retries",
+                        "type": "any",
+                        "label": "max_retries"
+                    },
+                    {
+                        "name": "revision_notes",
+                        "type": "any",
+                        "label": "revision_notes"
+                    },
+                    {
+                        "name": "trace",
+                        "type": "any",
+                        "label": "trace"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 18,
+            "module": "json:CreateJSON",
+            "version": 1,
+            "parameters": {
+                "type": 791036,
+                "space": ""
+            },
+            "mapper": {
+                "trip": {
+                    "note": "{{1.trip.note}}",
+                    "origin": "{{1.trip.origin}}",
+                    "end_date": "{{1.trip.end_date}}",
+                    "start_date": "{{1.trip.start_date}}"
+                },
+                "story": "{{1.story}}",
+                "title": "{{1.title}}",
+                "today": "{{1.today}}",
+                "run_id": "{{1.run_id}}",
+                "currency": "{{1.currency}}",
+                "travelers": "{{1.travelers}}",
+                "abroad_only": "{{1.abroad_only}}",
+                "scenario_id": "{{1.scenario_id}}",
+                "group_budget_ils": "{{1.group_budget_ils}}",
+                "destinations_allowed": "{{1.destinations_allowed}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 2004,
+                    "y": -7
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "708fc745616d4161"
+                },
+                "restore": {
+                    "expect": {
+                        "travelers": {
+                            "mode": "edit"
+                        },
+                        "abroad_only": {
+                            "mode": "edit"
+                        },
+                        "destinations_allowed": {
+                            "mode": "edit"
+                        }
+                    },
+                    "parameters": {
+                        "type": {
+                            "label": "My data structure"
+                        },
+                        "space": {
+                            "label": "Empty"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "type",
+                        "type": "udt",
+                        "label": "Data structure",
+                        "required": true
+                    },
+                    {
+                        "name": "space",
+                        "type": "select",
+                        "label": "Indentation",
+                        "validate": {
+                            "enum": [
+                                "tab",
+                                "2",
+                                "4"
+                            ]
+                        }
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "run_id",
+                        "type": "text",
+                        "label": "Run ID"
+                    },
+                    {
+                        "name": "scenario_id",
+                        "type": "text",
+                        "label": "Scenario ID"
+                    },
+                    {
+                        "name": "title",
+                        "type": "text",
+                        "label": "Title"
+                    },
+                    {
+                        "name": "story",
+                        "type": "text",
+                        "label": "Story"
+                    },
+                    {
+                        "name": "today",
+                        "type": "text",
+                        "label": "Today"
+                    },
+                    {
+                        "name": "trip",
+                        "spec": [
+                            {
+                                "name": "start_date",
+                                "type": "text",
+                                "label": "Start date"
+                            },
+                            {
+                                "name": "end_date",
+                                "type": "text",
+                                "label": "End date"
+                            },
+                            {
+                                "name": "origin",
+                                "type": "text",
+                                "label": "Origin"
+                            },
+                            {
+                                "name": "note",
+                                "type": "text",
+                                "label": "Note"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Trip"
+                    },
+                    {
+                        "name": "group_budget_ils",
+                        "type": "number",
+                        "label": "Group budget ils"
+                    },
+                    {
+                        "name": "abroad_only",
+                        "type": "boolean",
+                        "label": "Abroad only"
+                    },
+                    {
+                        "name": "currency",
+                        "type": "text",
+                        "label": "Currency"
+                    },
+                    {
+                        "name": "destinations_allowed",
+                        "spec": {
+                            "name": "value",
+                            "type": "text"
+                        },
+                        "type": "array",
+                        "label": "Destinations allowed"
+                    },
+                    {
+                        "name": "travelers",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "id",
+                                    "type": "text"
+                                },
+                                {
+                                    "name": "name",
+                                    "type": "text"
+                                },
+                                {
+                                    "name": "passport_expires",
+                                    "type": "text"
+                                },
+                                {
+                                    "name": "max_steps",
+                                    "type": "number"
+                                },
+                                {
+                                    "name": "dietary",
+                                    "type": "array"
+                                },
+                                {
+                                    "name": "personal_budget_ils",
+                                    "type": "number"
+                                },
+                                {
+                                    "name": "wishes",
+                                    "spec": {
+                                        "type": "text"
+                                    },
+                                    "type": "array"
+                                },
+                                {
+                                    "name": "notes",
+                                    "type": "text"
+                                }
+                            ],
+                            "type": "collection"
+                        },
+                        "type": "array",
+                        "label": "Travelers"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 20,
+            "module": "scenario-service:CallSubscenario",
+            "version": 2,
+            "parameters": {
+                "scenario": "SCN_9518631",
+                "shouldWaitForExecutionEnd": true
+            },
+            "mapper": {
+                "data": {
+                    "run_id": "{{1.run_id}}",
+                    "rules_json": "{{13.rules}}",
+                    "scenario_json": "{{18.json}}"
+                }
+            },
+            "metadata": {
+                "designer": {
+                    "x": 2304,
+                    "y": -7
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "fd4db45fc9f57b9"
+                },
+                "restore": {
+                    "parameters": {
+                        "scenario": {
+                            "label": "סוכן 1 לדוגמא "
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "scenario",
+                        "type": "scenario",
+                        "label": "Scenario",
+                        "required": true
+                    },
+                    {
+                        "name": "shouldWaitForExecutionEnd",
+                        "type": "boolean",
+                        "label": "Wait for the scenario to finish",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "data",
+                        "spec": [
+                            {
+                                "name": "scenario_json",
+                                "type": "text",
+                                "label": "",
+                                "required": true
+                            },
+                            {
+                                "name": "rules_json",
+                                "type": "text",
+                                "label": "",
+                                "required": true
+                            },
+                            {
+                                "name": "run_id",
+                                "type": "text",
+                                "label": ""
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Scenario Inputs"
+                    }
+                ],
+                "interface": [
+                    {
+                        "help": "",
+                        "name": "eligible_destinations",
+                        "spec": {
+                            "type": "text",
+                            "default": "",
+                            "required": true,
+                            "multiline": false
+                        },
+                        "type": "array",
+                        "label": "",
+                        "required": false
+                    },
+                    {
+                        "help": "",
+                        "name": "blocked_destinations",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "help": "",
+                                    "name": "destination",
+                                    "type": "text",
+                                    "label": "Destination"
+                                },
+                                {
+                                    "help": "",
+                                    "name": "reasons",
+                                    "spec": {
+                                        "type": "text"
+                                    },
+                                    "type": "array",
+                                    "label": "Reasons"
+                                }
+                            ],
+                            "type": "collection",
+                            "required": true
+                        },
+                        "type": "array",
+                        "label": "",
+                        "required": false
+                    },
+                    {
+                        "help": "",
+                        "name": "traveler_restrictions",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "help": "",
+                                    "name": "traveler_id",
+                                    "type": "text",
+                                    "label": "Traveler ID"
+                                },
+                                {
+                                    "help": "",
+                                    "name": "destination",
+                                    "type": "text",
+                                    "label": "Destination"
+                                },
+                                {
+                                    "help": "",
+                                    "name": "status",
+                                    "type": "text",
+                                    "label": "Status"
+                                },
+                                {
+                                    "help": "",
+                                    "name": "reasons",
+                                    "spec": {
+                                        "type": "text"
+                                    },
+                                    "type": "array",
+                                    "label": "Reasons"
+                                }
+                            ],
+                            "type": "collection",
+                            "required": true
+                        },
+                        "type": "array",
+                        "label": "",
+                        "required": true
+                    },
+                    {
+                        "help": "",
+                        "name": "notes",
+                        "spec": {
+                            "type": "text",
+                            "default": "",
+                            "required": false,
+                            "multiline": false
+                        },
+                        "type": "array",
+                        "label": "",
+                        "required": false
+                    }
+                ]
+            }
+        },
+        {
+            "id": 21,
+            "module": "builtin:BasicRouter",
+            "version": 1,
+            "mapper": null,
+            "metadata": {
+                "designer": {
+                    "x": 2604,
+                    "y": -7
+                }
+            },
+            "routes": [
+                {
+                    "flow": [
+                        {
+                            "id": 22,
+                            "module": "util:SetVariables",
+                            "version": 1,
+                            "parameters": {},
+                            "filter": {
+                                "name": "has_eligible",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{length(20.eligible_destinations)}}",
+                                            "b": "0",
+                                            "o": "number:greater"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "variables": [
+                                    {
+                                        "name": "done",
+                                        "value": "false"
+                                    },
+                                    {
+                                        "name": "revision_notes",
+                                        "value": ""
+                                    },
+                                    {
+                                        "name": "trace",
+                                        "value": "agent_1: PASS | eligible={{join(20.eligible_destinations; \",\")}}"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 2904,
+                                    "y": -307
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "9594f65b0e5a4d4b"
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "variables": {
+                                            "items": [
+                                                null,
+                                                null,
+                                                null
+                                            ]
+                                        }
+                                    }
+                                },
+                                "expect": [
+                                    {
+                                        "name": "variables",
+                                        "spec": {
+                                            "name": "value",
+                                            "spec": [
+                                                {
+                                                    "name": "name",
+                                                    "type": "text",
+                                                    "label": "Variable name",
+                                                    "required": true
+                                                },
+                                                {
+                                                    "name": "value",
+                                                    "type": "any",
+                                                    "label": "Variable value"
+                                                }
+                                            ],
+                                            "type": "collection",
+                                            "label": "Variable"
+                                        },
+                                        "type": "array",
+                                        "label": "Variables",
+                                        "validate": {
+                                            "unique": {
+                                                "by": "name"
+                                            },
+                                            "minItems": 1
+                                        }
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "name": "done",
+                                        "type": "any",
+                                        "label": "done"
+                                    },
+                                    {
+                                        "name": "revision_notes",
+                                        "type": "any",
+                                        "label": "revision_notes"
+                                    },
+                                    {
+                                        "name": "trace",
+                                        "type": "any",
+                                        "label": "trace"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 24,
+                            "module": "builtin:BasicRepeater",
+                            "version": 1,
+                            "parameters": {},
+                            "mapper": {
+                                "step": "1",
+                                "start": "1",
+                                "repeats": "3"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 3346,
+                                    "y": -299
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "ab45d46d5818343"
+                                },
+                                "restore": {},
+                                "expect": [
+                                    {
+                                        "name": "start",
+                                        "type": "number",
+                                        "label": "Initial value",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "repeats",
+                                        "type": "number",
+                                        "label": "Repeats",
+                                        "required": true,
+                                        "validate": {
+                                            "max": 10000,
+                                            "min": 0
+                                        }
+                                    },
+                                    {
+                                        "name": "step",
+                                        "type": "number",
+                                        "label": "Step",
+                                        "required": true
+                                    }
+                                ],
+                                "advanced": true
+                            }
+                        },
+                        {
+                            "id": 25,
+                            "module": "util:GetVariables",
+                            "version": 1,
+                            "parameters": {},
+                            "mapper": {
+                                "variables": [
+                                    "done",
+                                    "revision_notes",
+                                    "trace"
+                                ]
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 3646,
+                                    "y": -299
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "afab314640423dbb"
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "variables": {
+                                            "items": [
+                                                null,
+                                                null,
+                                                null
+                                            ]
+                                        }
+                                    }
+                                },
+                                "expect": [
+                                    {
+                                        "name": "variables",
+                                        "spec": {
+                                            "name": "value",
+                                            "type": "text",
+                                            "label": "Variable name",
+                                            "required": true
+                                        },
+                                        "type": "array",
+                                        "label": "Variables",
+                                        "validate": {
+                                            "unique": true,
+                                            "minItems": 1
+                                        }
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "name": "done",
+                                        "type": "any",
+                                        "label": "done"
+                                    },
+                                    {
+                                        "name": "revision_notes",
+                                        "type": "any",
+                                        "label": "revision_notes"
+                                    },
+                                    {
+                                        "name": "trace",
+                                        "type": "any",
+                                        "label": "trace"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 26,
+                            "module": "scenario-service:CallSubscenario",
+                            "version": 2,
+                            "parameters": {
+                                "scenario": "SCN_9518652",
+                                "shouldWaitForExecutionEnd": true
+                            },
+                            "filter": {
+                                "name": "not done",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{25.done}}",
+                                            "b": "false",
+                                            "o": "text:equal"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "data": {
+                                    "end_date": "{{1.trip.end_date}}",
+                                    "start_date": "{{1.trip.start_date}}",
+                                    "catalog_json": "{{13.catalog}}",
+                                    "revision_notes": "{{25.revision_notes}}",
+                                    "eligible_destination": "{{20.eligible_destinations}}",
+                                    "traveler_restrictions": "{{20.traveler_restrictions}}"
+                                }
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 4064,
+                                    "y": -294
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "71245d77f2af438a"
+                                },
+                                "restore": {
+                                    "parameters": {
+                                        "scenario": {
+                                            "label": "סוכן 2 תיקון"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "scenario",
+                                        "type": "scenario",
+                                        "label": "Scenario",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "shouldWaitForExecutionEnd",
+                                        "type": "boolean",
+                                        "label": "Wait for the scenario to finish",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "data",
+                                        "spec": [
+                                            {
+                                                "name": "eligible_destination",
+                                                "type": "text",
+                                                "label": "",
+                                                "required": true
+                                            },
+                                            {
+                                                "name": "traveler_restrictions",
+                                                "type": "text",
+                                                "label": "",
+                                                "required": true
+                                            },
+                                            {
+                                                "name": "catalog_json",
+                                                "type": "text",
+                                                "label": "",
+                                                "required": true
+                                            },
+                                            {
+                                                "name": "revision_notes",
+                                                "type": "text",
+                                                "label": ""
+                                            },
+                                            {
+                                                "name": "start_date",
+                                                "type": "text",
+                                                "label": "",
+                                                "required": true
+                                            },
+                                            {
+                                                "name": "end_date",
+                                                "type": "text",
+                                                "label": "",
+                                                "required": true
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Scenario Inputs"
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "help": "",
+                                        "name": "transport",
+                                        "type": "text",
+                                        "label": "",
+                                        "default": "",
+                                        "required": true,
+                                        "multiline": false
+                                    },
+                                    {
+                                        "help": "",
+                                        "name": "lodging",
+                                        "type": "text",
+                                        "label": "",
+                                        "default": "",
+                                        "required": true,
+                                        "multiline": false
+                                    },
+                                    {
+                                        "help": "",
+                                        "name": "days",
+                                        "type": "text",
+                                        "label": "",
+                                        "default": "",
+                                        "required": true,
+                                        "multiline": false
+                                    },
+                                    {
+                                        "help": "",
+                                        "name": "tradeoffs",
+                                        "type": "text",
+                                        "label": "",
+                                        "default": "",
+                                        "required": true,
+                                        "multiline": false
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 27,
+                            "module": "scenario-service:CallSubscenario",
+                            "version": 2,
+                            "parameters": {
+                                "scenario": "SCN_9518671",
+                                "shouldWaitForExecutionEnd": true
+                            },
+                            "mapper": {
+                                "data": {
+                                    "days": "{{26.days}}",
+                                    "transport": "{{26.transport}}",
+                                    "traveler_ids": "{{join(map(1.travelers; \"id\"); \",\")}}",
+                                    "buffer_minutes": "60"
+                                }
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 4364,
+                                    "y": -294
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "d761cd87b6d3470c"
+                                },
+                                "restore": {
+                                    "parameters": {
+                                        "scenario": {
+                                            "label": "סוכן 3 לדוגמא"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "scenario",
+                                        "type": "scenario",
+                                        "label": "Scenario",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "shouldWaitForExecutionEnd",
+                                        "type": "boolean",
+                                        "label": "Wait for the scenario to finish",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "data",
+                                        "spec": [
+                                            {
+                                                "name": "days",
+                                                "type": "text",
+                                                "label": "",
+                                                "required": true
+                                            },
+                                            {
+                                                "name": "traveler_ids",
+                                                "type": "text",
+                                                "label": "",
+                                                "required": true
+                                            },
+                                            {
+                                                "name": "transport",
+                                                "type": "text",
+                                                "label": "",
+                                                "required": true
+                                            },
+                                            {
+                                                "name": "buffer_minutes",
+                                                "type": "number",
+                                                "label": ""
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Scenario Inputs"
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "help": "",
+                                        "name": "qa_status",
+                                        "type": "text",
+                                        "label": "",
+                                        "default": "",
+                                        "required": true,
+                                        "multiline": false
+                                    },
+                                    {
+                                        "help": "",
+                                        "name": "violations",
+                                        "spec": {
+                                            "spec": [
+                                                {
+                                                    "help": "",
+                                                    "name": "type",
+                                                    "type": "text",
+                                                    "label": "Type"
+                                                },
+                                                {
+                                                    "help": "",
+                                                    "name": "traveler_id",
+                                                    "type": "text",
+                                                    "label": "Traveler ID"
+                                                },
+                                                {
+                                                    "help": "",
+                                                    "name": "date",
+                                                    "type": "text",
+                                                    "label": "Date"
+                                                },
+                                                {
+                                                    "help": "",
+                                                    "name": "activity_ids",
+                                                    "spec": {
+                                                        "type": "text"
+                                                    },
+                                                    "type": "array",
+                                                    "label": "Activity ids"
+                                                },
+                                                {
+                                                    "help": "",
+                                                    "name": "reason",
+                                                    "type": "text",
+                                                    "label": "Reason"
+                                                }
+                                            ],
+                                            "type": "collection",
+                                            "required": true
+                                        },
+                                        "type": "array",
+                                        "label": "",
+                                        "required": true
+                                    },
+                                    {
+                                        "help": "",
+                                        "name": "revision_notes",
+                                        "type": "text",
+                                        "label": "",
+                                        "default": "",
+                                        "required": false,
+                                        "multiline": true
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 28,
+                            "module": "builtin:BasicRouter",
+                            "version": 1,
+                            "mapper": null,
+                            "metadata": {
+                                "designer": {
+                                    "x": 4664,
+                                    "y": -294
+                                }
+                            },
+                            "routes": [
+                                {
+                                    "flow": [
+                                        {
+                                            "id": 29,
+                                            "module": "json:TransformToJSON",
+                                            "version": 1,
+                                            "parameters": {
+                                                "space": ""
+                                            },
+                                            "filter": {
+                                                "name": "qa_pass",
+                                                "conditions": [
+                                                    [
+                                                        {
+                                                            "a": "{{27.qa_status}}",
+                                                            "b": "PASS",
+                                                            "o": "text:equal"
+                                                        }
+                                                    ]
+                                                ]
+                                            },
+                                            "mapper": {
+                                                "object": "{{13.catalog}}"
+                                            },
+                                            "metadata": {
+                                                "designer": {
+                                                    "x": 5048,
+                                                    "y": -558
+                                                },
+                                                "setupValidation": {
+                                                    "result": {
+                                                        "valid": true,
+                                                        "fields": []
+                                                    },
+                                                    "version": 1,
+                                                    "configuration": "cee0472a8c72fd4a"
+                                                },
+                                                "restore": {
+                                                    "parameters": {
+                                                        "space": {
+                                                            "label": "Empty"
+                                                        }
+                                                    }
+                                                },
+                                                "parameters": [
+                                                    {
+                                                        "name": "space",
+                                                        "type": "select",
+                                                        "label": "Indentation",
+                                                        "validate": {
+                                                            "enum": [
+                                                                "tab",
+                                                                "2",
+                                                                "4"
+                                                            ]
+                                                        }
+                                                    }
+                                                ],
+                                                "expect": [
+                                                    {
+                                                        "name": "object",
+                                                        "type": "any",
+                                                        "label": "Object"
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "id": 32,
+                                            "module": "scenario-service:CallSubscenario",
+                                            "version": 2,
+                                            "parameters": {
+                                                "scenario": "SCN_9518692",
+                                                "shouldWaitForExecutionEnd": true
+                                            },
+                                            "mapper": {
+                                                "data": {
+                                                    "catalog": "{{29.json}}",
+                                                    "itinerary": "{\"transport\":{{26.transport}},\"lodging\":[{{26.lodging}}],\"days\":[{{26.days}}]}",
+                                                    "budget_caps": "{\"group_max\":{{1.group_budget_ils}},\"travelers\":[{{1.travelers}}]}",
+                                                    "traveler_ids": "{{join(map(1.travelers; \"id\"); \",\")}}"
+                                                }
+                                            },
+                                            "metadata": {
+                                                "designer": {
+                                                    "x": 5450,
+                                                    "y": -564
+                                                },
+                                                "setupValidation": {
+                                                    "result": {
+                                                        "valid": true,
+                                                        "fields": []
+                                                    },
+                                                    "version": 1,
+                                                    "configuration": "333f246e0d3fac4e"
+                                                },
+                                                "restore": {
+                                                    "parameters": {
+                                                        "scenario": {
+                                                            "label": "סוכן 4 תיקון"
+                                                        }
+                                                    }
+                                                },
+                                                "parameters": [
+                                                    {
+                                                        "name": "scenario",
+                                                        "type": "scenario",
+                                                        "label": "Scenario",
+                                                        "required": true
+                                                    },
+                                                    {
+                                                        "name": "shouldWaitForExecutionEnd",
+                                                        "type": "boolean",
+                                                        "label": "Wait for the scenario to finish",
+                                                        "required": true
+                                                    }
+                                                ],
+                                                "expect": [
+                                                    {
+                                                        "name": "data",
+                                                        "spec": [
+                                                            {
+                                                                "name": "itinerary",
+                                                                "type": "text",
+                                                                "label": "",
+                                                                "required": true
+                                                            },
+                                                            {
+                                                                "name": "catalog",
+                                                                "type": "text",
+                                                                "label": "",
+                                                                "required": true
+                                                            },
+                                                            {
+                                                                "name": "budget_caps",
+                                                                "type": "text",
+                                                                "label": "",
+                                                                "required": true
+                                                            },
+                                                            {
+                                                                "name": "traveler_ids",
+                                                                "type": "text",
+                                                                "label": "",
+                                                                "required": true
+                                                            }
+                                                        ],
+                                                        "type": "collection",
+                                                        "label": "Scenario Inputs"
+                                                    }
+                                                ],
+                                                "interface": [
+                                                    {
+                                                        "help": "",
+                                                        "name": "budget_ok",
+                                                        "type": "boolean",
+                                                        "label": "",
+                                                        "required": true
+                                                    },
+                                                    {
+                                                        "help": "",
+                                                        "name": "schema_ok",
+                                                        "type": "boolean",
+                                                        "label": "",
+                                                        "required": true
+                                                    },
+                                                    {
+                                                        "help": "",
+                                                        "name": "budget",
+                                                        "spec": [
+                                                            {
+                                                                "help": "",
+                                                                "name": "transport",
+                                                                "type": "number",
+                                                                "label": "Transport"
+                                                            },
+                                                            {
+                                                                "help": "",
+                                                                "name": "lodging",
+                                                                "type": "number",
+                                                                "label": "Lodging"
+                                                            },
+                                                            {
+                                                                "help": "",
+                                                                "name": "activities",
+                                                                "type": "number",
+                                                                "label": "Activities"
+                                                            },
+                                                            {
+                                                                "help": "",
+                                                                "name": "total",
+                                                                "type": "number",
+                                                                "label": "Total"
+                                                            },
+                                                            {
+                                                                "help": "",
+                                                                "name": "per_traveler",
+                                                                "type": "text",
+                                                                "label": "Per traveler",
+                                                                "default": "",
+                                                                "required": false,
+                                                                "multiline": false
+                                                            }
+                                                        ],
+                                                        "type": "collection",
+                                                        "label": "",
+                                                        "required": true
+                                                    },
+                                                    {
+                                                        "help": "",
+                                                        "name": "violations",
+                                                        "spec": {
+                                                            "spec": [
+                                                                {
+                                                                    "help": "",
+                                                                    "name": "budget_ok",
+                                                                    "type": "boolean",
+                                                                    "label": "Budget ok"
+                                                                },
+                                                                {
+                                                                    "help": "",
+                                                                    "name": "schema_ok",
+                                                                    "type": "boolean",
+                                                                    "label": "Schema ok"
+                                                                },
+                                                                {
+                                                                    "help": "",
+                                                                    "name": "budget",
+                                                                    "spec": [
+                                                                        {
+                                                                            "name": "transport",
+                                                                            "type": "number",
+                                                                            "label": "Transport"
+                                                                        },
+                                                                        {
+                                                                            "name": "lodging",
+                                                                            "type": "number",
+                                                                            "label": "Lodging"
+                                                                        },
+                                                                        {
+                                                                            "name": "activities",
+                                                                            "type": "number",
+                                                                            "label": "Activities"
+                                                                        },
+                                                                        {
+                                                                            "name": "total",
+                                                                            "type": "number",
+                                                                            "label": "Total"
+                                                                        },
+                                                                        {
+                                                                            "name": "per_traveler",
+                                                                            "spec": [
+                                                                                {
+                                                                                    "name": "t1",
+                                                                                    "type": "number",
+                                                                                    "label": "T 1"
+                                                                                },
+                                                                                {
+                                                                                    "name": "t2",
+                                                                                    "type": "number",
+                                                                                    "label": "T 2"
+                                                                                }
+                                                                            ],
+                                                                            "type": "collection",
+                                                                            "label": "Per traveler"
+                                                                        }
+                                                                    ],
+                                                                    "type": "collection",
+                                                                    "label": "Budget"
+                                                                },
+                                                                {
+                                                                    "help": "",
+                                                                    "name": "violations",
+                                                                    "spec": {
+                                                                        "spec": [
+                                                                            {
+                                                                                "name": "type",
+                                                                                "type": "text"
+                                                                            },
+                                                                            {
+                                                                                "name": "field",
+                                                                                "type": "text"
+                                                                            },
+                                                                            {
+                                                                                "name": "traveler_id",
+                                                                                "type": "text"
+                                                                            },
+                                                                            {
+                                                                                "name": "expected",
+                                                                                "type": "number"
+                                                                            },
+                                                                            {
+                                                                                "name": "actual",
+                                                                                "type": "number"
+                                                                            },
+                                                                            {
+                                                                                "name": "reason",
+                                                                                "type": "text"
+                                                                            }
+                                                                        ],
+                                                                        "type": "collection"
+                                                                    },
+                                                                    "type": "array",
+                                                                    "label": "Violations"
+                                                                },
+                                                                {
+                                                                    "help": "",
+                                                                    "name": "revision_notes",
+                                                                    "type": "text",
+                                                                    "label": "Revision notes"
+                                                                }
+                                                            ],
+                                                            "type": "collection",
+                                                            "required": true
+                                                        },
+                                                        "type": "array",
+                                                        "label": "",
+                                                        "required": true
+                                                    },
+                                                    {
+                                                        "help": "",
+                                                        "name": "revision_notes",
+                                                        "type": "text",
+                                                        "label": "",
+                                                        "default": "",
+                                                        "required": false,
+                                                        "multiline": true
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "id": 33,
+                                            "module": "builtin:BasicRouter",
+                                            "version": 1,
+                                            "mapper": null,
+                                            "metadata": {
+                                                "designer": {
+                                                    "x": 5750,
+                                                    "y": -564
+                                                }
+                                            },
+                                            "routes": [
+                                                {
+                                                    "flow": [
+                                                        {
+                                                            "id": 34,
+                                                            "module": "util:SetVariables",
+                                                            "version": 1,
+                                                            "parameters": {},
+                                                            "filter": {
+                                                                "name": "approved",
+                                                                "conditions": [
+                                                                    [
+                                                                        {
+                                                                            "a": "{{32.budget_ok}}",
+                                                                            "b": "true",
+                                                                            "o": "boolean:equal"
+                                                                        },
+                                                                        {
+                                                                            "a": "{{32.schema_ok}}",
+                                                                            "b": "true",
+                                                                            "o": "boolean:equal"
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                            },
+                                                            "mapper": {
+                                                                "variables": [
+                                                                    {
+                                                                        "name": "done",
+                                                                        "value": "true"
+                                                                    },
+                                                                    {
+                                                                        "name": "trace",
+                                                                        "value": "{{25.trace}} || Round {{24.i}} agent_2: DONE || Round {{24.i}} agent_3: PASS || Round {{24.i}} agent_4: APPROVED"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "metadata": {
+                                                                "designer": {
+                                                                    "x": 6111,
+                                                                    "y": -812
+                                                                },
+                                                                "setupValidation": {
+                                                                    "result": {
+                                                                        "valid": true,
+                                                                        "fields": []
+                                                                    },
+                                                                    "version": 1,
+                                                                    "configuration": "98d81fd0b006bef1"
+                                                                },
+                                                                "restore": {
+                                                                    "expect": {
+                                                                        "variables": {
+                                                                            "items": [
+                                                                                null,
+                                                                                null
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "expect": [
+                                                                    {
+                                                                        "name": "variables",
+                                                                        "spec": {
+                                                                            "name": "value",
+                                                                            "spec": [
+                                                                                {
+                                                                                    "name": "name",
+                                                                                    "type": "text",
+                                                                                    "label": "Variable name",
+                                                                                    "required": true
+                                                                                },
+                                                                                {
+                                                                                    "name": "value",
+                                                                                    "type": "any",
+                                                                                    "label": "Variable value"
+                                                                                }
+                                                                            ],
+                                                                            "type": "collection",
+                                                                            "label": "Variable"
+                                                                        },
+                                                                        "type": "array",
+                                                                        "label": "Variables",
+                                                                        "validate": {
+                                                                            "unique": {
+                                                                                "by": "name"
+                                                                            },
+                                                                            "minItems": 1
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "interface": [
+                                                                    {
+                                                                        "name": "done",
+                                                                        "type": "any",
+                                                                        "label": "done"
+                                                                    },
+                                                                    {
+                                                                        "name": "trace",
+                                                                        "type": "any",
+                                                                        "label": "trace"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        },
+                                                        {
+                                                            "id": 36,
+                                                            "module": "gateway:WebhookRespond",
+                                                            "version": 1,
+                                                            "parameters": {},
+                                                            "mapper": {
+                                                                "body": "{\r\n  \"run_id\": \"{{1.run_id}}\",\r\n  \"status\": \"approved\",\r\n  \"budget_ok\": true,\r\n  \"schema_ok\": true,\r\n  \"budget\": {{32.budget}},\r\n  \"transport\": {{26.transport}},\r\n  \"lodging\": [{{26.lodging}}],\r\n  \"days\": [{{26.days}}],\r\n  \"tradeoffs\": \"{{26.tradeoffs}}\",\r\n  \"trace\": \"{{34.trace}}\"\r\n}",
+                                                                "status": "200",
+                                                                "headers": [
+                                                                    {
+                                                                        "key": "Content-Type",
+                                                                        "value": "application/json"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "metadata": {
+                                                                "designer": {
+                                                                    "x": 6411,
+                                                                    "y": -812
+                                                                },
+                                                                "setupValidation": {
+                                                                    "result": {
+                                                                        "valid": true,
+                                                                        "fields": []
+                                                                    },
+                                                                    "version": 1,
+                                                                    "configuration": "ac518cc76e4bdc27"
+                                                                },
+                                                                "restore": {
+                                                                    "expect": {
+                                                                        "headers": {
+                                                                            "mode": "chose",
+                                                                            "items": [
+                                                                                null
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "expect": [
+                                                                    {
+                                                                        "name": "status",
+                                                                        "type": "uinteger",
+                                                                        "label": "Status",
+                                                                        "required": true,
+                                                                        "validate": {
+                                                                            "min": 100
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "body",
+                                                                        "type": "any",
+                                                                        "label": "Body"
+                                                                    },
+                                                                    {
+                                                                        "name": "headers",
+                                                                        "spec": [
+                                                                            {
+                                                                                "name": "key",
+                                                                                "type": "text",
+                                                                                "label": "Key",
+                                                                                "required": true,
+                                                                                "validate": {
+                                                                                    "max": 256
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "value",
+                                                                                "type": "text",
+                                                                                "label": "Value",
+                                                                                "required": true,
+                                                                                "validate": {
+                                                                                    "max": 4096
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "type": "array",
+                                                                        "label": "Custom headers",
+                                                                        "validate": {
+                                                                            "maxItems": 16
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "advanced": true
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "flow": [
+                                                        {
+                                                            "id": 35,
+                                                            "module": "util:SetVariables",
+                                                            "version": 1,
+                                                            "parameters": {},
+                                                            "mapper": {
+                                                                "variables": [
+                                                                    {
+                                                                        "name": "done",
+                                                                        "value": "false"
+                                                                    },
+                                                                    {
+                                                                        "name": "revision_notes",
+                                                                        "value": "{{32.revision_notes}}"
+                                                                    },
+                                                                    {
+                                                                        "name": "trace",
+                                                                        "value": "{{25.trace}} || Round {{24.i}} agent_2: DONE || Round {{24.i}} agent_3: PASS || Round {{24.i}} agent_4: FAIL"
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "metadata": {
+                                                                "designer": {
+                                                                    "x": 6132,
+                                                                    "y": -382
+                                                                },
+                                                                "setupValidation": {
+                                                                    "result": {
+                                                                        "valid": true,
+                                                                        "fields": []
+                                                                    },
+                                                                    "version": 1,
+                                                                    "configuration": "6c187c9a35f8c5d9"
+                                                                },
+                                                                "restore": {
+                                                                    "expect": {
+                                                                        "variables": {
+                                                                            "items": [
+                                                                                null,
+                                                                                null,
+                                                                                null
+                                                                            ]
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "expect": [
+                                                                    {
+                                                                        "name": "variables",
+                                                                        "spec": {
+                                                                            "name": "value",
+                                                                            "spec": [
+                                                                                {
+                                                                                    "name": "name",
+                                                                                    "type": "text",
+                                                                                    "label": "Variable name",
+                                                                                    "required": true
+                                                                                },
+                                                                                {
+                                                                                    "name": "value",
+                                                                                    "type": "any",
+                                                                                    "label": "Variable value"
+                                                                                }
+                                                                            ],
+                                                                            "type": "collection",
+                                                                            "label": "Variable"
+                                                                        },
+                                                                        "type": "array",
+                                                                        "label": "Variables",
+                                                                        "validate": {
+                                                                            "unique": {
+                                                                                "by": "name"
+                                                                            },
+                                                                            "minItems": 1
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                "interface": [
+                                                                    {
+                                                                        "name": "done",
+                                                                        "type": "any",
+                                                                        "label": "done"
+                                                                    },
+                                                                    {
+                                                                        "name": "revision_notes",
+                                                                        "type": "any",
+                                                                        "label": "revision_notes"
+                                                                    },
+                                                                    {
+                                                                        "name": "trace",
+                                                                        "type": "any",
+                                                                        "label": "trace"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        },
+                                                        {
+                                                            "id": 37,
+                                                            "module": "gateway:WebhookRespond",
+                                                            "version": 1,
+                                                            "parameters": {},
+                                                            "filter": {
+                                                                "name": "end loop",
+                                                                "conditions": [
+                                                                    [
+                                                                        {
+                                                                            "a": "{{24.i}}",
+                                                                            "b": "3",
+                                                                            "o": "number:equal"
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                            },
+                                                            "mapper": {
+                                                                "body": "{\r\n  \"run_id\": \"{{1.run_id}}\",\r\n  \"status\": \"budget_or_schema_failed_max_retries\",\r\n  \"budget_ok\": false,\r\n  \"schema_ok\": {{32.schema_ok}},\r\n  \"violated_constraints\": [{{32.violations}}],\r\n  \"alternatives\": [\r\n    {\r\n      \"option\": \"להגדיל תקציב קבוצתי או תקציב אישי למטייל/ים החורגים\",\r\n      \"relaxes\": [\"group_budget_ils\", \"personal_budget_ils\"]\r\n    },\r\n    {\r\n      \"option\": \"לבחור מלון זול יותר או לקצר ביום\",\r\n      \"relaxes\": [\"lodging\", \"trip.end_date\"]\r\n    }\r\n  ],\r\n  \"question_for_human\": \"המסלול לא עמד בתקציב או בסכמה אחרי 3 ניסיונות. איזה אילוץ תרצי לרכך?\",\r\n  \"trace\": \"{{35.trace}}\"\r\n}",
+                                                                "status": "200",
+                                                                "headers": []
+                                                            },
+                                                            "metadata": {
+                                                                "designer": {
+                                                                    "x": 6432,
+                                                                    "y": -382
+                                                                },
+                                                                "setupValidation": {
+                                                                    "result": {
+                                                                        "valid": true,
+                                                                        "fields": []
+                                                                    },
+                                                                    "version": 1,
+                                                                    "configuration": "cbd253020f82334e"
+                                                                },
+                                                                "restore": {
+                                                                    "expect": {
+                                                                        "headers": {
+                                                                            "mode": "chose"
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "expect": [
+                                                                    {
+                                                                        "name": "status",
+                                                                        "type": "uinteger",
+                                                                        "label": "Status",
+                                                                        "required": true,
+                                                                        "validate": {
+                                                                            "min": 100
+                                                                        }
+                                                                    },
+                                                                    {
+                                                                        "name": "body",
+                                                                        "type": "any",
+                                                                        "label": "Body"
+                                                                    },
+                                                                    {
+                                                                        "name": "headers",
+                                                                        "spec": [
+                                                                            {
+                                                                                "name": "key",
+                                                                                "type": "text",
+                                                                                "label": "Key",
+                                                                                "required": true,
+                                                                                "validate": {
+                                                                                    "max": 256
+                                                                                }
+                                                                            },
+                                                                            {
+                                                                                "name": "value",
+                                                                                "type": "text",
+                                                                                "label": "Value",
+                                                                                "required": true,
+                                                                                "validate": {
+                                                                                    "max": 4096
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "type": "array",
+                                                                        "label": "Custom headers",
+                                                                        "validate": {
+                                                                            "maxItems": 16
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "flow": [
+                                        {
+                                            "id": 30,
+                                            "module": "util:SetVariables",
+                                            "version": 1,
+                                            "parameters": {},
+                                            "filter": {
+                                                "name": "ja_fail",
+                                                "conditions": [
+                                                    [
+                                                        {
+                                                            "a": "{{27.qa_status}}",
+                                                            "b": "FAIL",
+                                                            "o": "text:equal"
+                                                        }
+                                                    ]
+                                                ]
+                                            },
+                                            "mapper": {
+                                                "variables": [
+                                                    {
+                                                        "name": "done",
+                                                        "value": "false"
+                                                    },
+                                                    {
+                                                        "name": "revision_notes",
+                                                        "value": "{{27.revision_notes}}"
+                                                    },
+                                                    {
+                                                        "name": "trace",
+                                                        "value": "{{25.trace}} || Round {{24.i}} agent_2: DONE || Round {{24.i}} agent_3: FAIL"
+                                                    }
+                                                ]
+                                            },
+                                            "metadata": {
+                                                "designer": {
+                                                    "x": 5072,
+                                                    "y": -54
+                                                },
+                                                "setupValidation": {
+                                                    "result": {
+                                                        "valid": true,
+                                                        "fields": []
+                                                    },
+                                                    "version": 1,
+                                                    "configuration": "53f240c346e06f1d"
+                                                },
+                                                "restore": {
+                                                    "expect": {
+                                                        "variables": {
+                                                            "items": [
+                                                                null,
+                                                                null,
+                                                                null
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "expect": [
+                                                    {
+                                                        "name": "variables",
+                                                        "spec": {
+                                                            "name": "value",
+                                                            "spec": [
+                                                                {
+                                                                    "name": "name",
+                                                                    "type": "text",
+                                                                    "label": "Variable name",
+                                                                    "required": true
+                                                                },
+                                                                {
+                                                                    "name": "value",
+                                                                    "type": "any",
+                                                                    "label": "Variable value"
+                                                                }
+                                                            ],
+                                                            "type": "collection",
+                                                            "label": "Variable"
+                                                        },
+                                                        "type": "array",
+                                                        "label": "Variables",
+                                                        "validate": {
+                                                            "unique": {
+                                                                "by": "name"
+                                                            },
+                                                            "minItems": 1
+                                                        }
+                                                    }
+                                                ],
+                                                "interface": [
+                                                    {
+                                                        "name": "done",
+                                                        "type": "any",
+                                                        "label": "done"
+                                                    },
+                                                    {
+                                                        "name": "revision_notes",
+                                                        "type": "any",
+                                                        "label": "revision_notes"
+                                                    },
+                                                    {
+                                                        "name": "trace",
+                                                        "type": "any",
+                                                        "label": "trace"
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "id": 31,
+                                            "module": "gateway:WebhookRespond",
+                                            "version": 1,
+                                            "parameters": {},
+                                            "filter": {
+                                                "name": "end loop",
+                                                "conditions": [
+                                                    [
+                                                        {
+                                                            "a": "{{24.i}}",
+                                                            "b": "3",
+                                                            "o": "number:equal"
+                                                        }
+                                                    ]
+                                                ]
+                                            },
+                                            "mapper": {
+                                                "body": "{\n  \"run_id\": \"{{1.run_id}}\",\n  \"status\": \"qa_failed_max_retries\",\n  \"violated_constraints\": {{if(length(27.violations) > 0; 27.violations; \"[]\")}},\n  \"alternatives\": [\n    {\n      \"option\": \"להסיר פעילויות חופפות או להוריד עומס יומי\",\n      \"relaxes\": [\"days.activities\"]\n    },\n    {\n      \"option\": \"להגדיל את גמישות שעות הטיסה / ההעברות\",\n      \"relaxes\": [\"buffer_minutes\"]\n    }\n  ],\n  \"question_for_human\": \"לא הצלחנו לעבור את בדיקת האיכות (QA) אחרי 3 ניסיונות. איזה אילוץ תרצי לרכך?\",\n  \"trace\": \"{{30.trace}}\"\n}",
+                                                "status": "200",
+                                                "headers": [
+                                                    {
+                                                        "key": "Content-Type",
+                                                        "value": "application/json"
+                                                    }
+                                                ]
+                                            },
+                                            "metadata": {
+                                                "designer": {
+                                                    "x": 5468,
+                                                    "y": -57
+                                                },
+                                                "setupValidation": {
+                                                    "result": {
+                                                        "valid": true,
+                                                        "fields": []
+                                                    },
+                                                    "version": 1,
+                                                    "configuration": "2627558340f4113a"
+                                                },
+                                                "restore": {
+                                                    "expect": {
+                                                        "headers": {
+                                                            "mode": "chose",
+                                                            "items": [
+                                                                null
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "expect": [
+                                                    {
+                                                        "name": "status",
+                                                        "type": "uinteger",
+                                                        "label": "Status",
+                                                        "required": true,
+                                                        "validate": {
+                                                            "min": 100
+                                                        }
+                                                    },
+                                                    {
+                                                        "name": "body",
+                                                        "type": "any",
+                                                        "label": "Body"
+                                                    },
+                                                    {
+                                                        "name": "headers",
+                                                        "spec": [
+                                                            {
+                                                                "name": "key",
+                                                                "type": "text",
+                                                                "label": "Key",
+                                                                "required": true,
+                                                                "validate": {
+                                                                    "max": 256
+                                                                }
+                                                            },
+                                                            {
+                                                                "name": "value",
+                                                                "type": "text",
+                                                                "label": "Value",
+                                                                "required": true,
+                                                                "validate": {
+                                                                    "max": 4096
+                                                                }
+                                                            }
+                                                        ],
+                                                        "type": "array",
+                                                        "label": "Custom headers",
+                                                        "validate": {
+                                                            "maxItems": 16
+                                                        }
+                                                    }
+                                                ],
+                                                "advanced": true
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "flow": [
+                        {
+                            "id": 23,
+                            "module": "gateway:WebhookRespond",
+                            "version": 1,
+                            "parameters": {},
+                            "filter": {
+                                "name": "blocked",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{length(20.eligible_destinations)}}",
+                                            "b": "0",
+                                            "o": "number:equal"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "body": "{\n  \"run_id\": \"{{1.run_id}}\",\n  \"status\": \"blocked\",\n  \"eligible_destinations\": [],\n  \"blocked_destinations\": {{if(length(20.blocked_destinations) > 0; 20.blocked_destinations; \"[]\")}},\n  \"violated_constraints\": {{if(length(20.blocked_destinations) > 0; 20.blocked_destinations; \"[]\")}},\n  \"alternatives\": [\n    {\n      \"option\": \"הרחבת תקציב או הקלת מגבלת יעד (abroad_only)\",\n      \"relaxes\": [\"abroad_only\", \"group_budget_ils\"]\n    },\n    {\n      \"option\": \"דחיית תאריכי היציאה או חידוש דרכון למטייל/ים חסומים\",\n      \"relaxes\": [\"trip.start_date\", \"passport_expires\"]\n    }\n  ],\n  \"question_for_human\": \"אף יעד לא עמד בכל האילוצים. איזה אילוץ תרצי לרכך (יעד בחו\\\"ל בלבד, תאריכים או תקציב) כדי שנוכל להמשיך?\",\n  \"trace\": \"agent_1: blocked | eligible_count=0\"\n}",
+                                "status": "200",
+                                "headers": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 2921,
+                                    "y": 167
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "bef5eb49ea37c045"
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "headers": {
+                                            "mode": "chose",
+                                            "items": [
+                                                null
+                                            ]
+                                        }
+                                    }
+                                },
+                                "expect": [
+                                    {
+                                        "name": "status",
+                                        "type": "uinteger",
+                                        "label": "Status",
+                                        "required": true,
+                                        "validate": {
+                                            "min": 100
+                                        }
+                                    },
+                                    {
+                                        "name": "body",
+                                        "type": "any",
+                                        "label": "Body"
+                                    },
+                                    {
+                                        "name": "headers",
+                                        "spec": [
+                                            {
+                                                "name": "key",
+                                                "type": "text",
+                                                "label": "Key",
+                                                "required": true,
+                                                "validate": {
+                                                    "max": 256
+                                                }
+                                            },
+                                            {
+                                                "name": "value",
+                                                "type": "text",
+                                                "label": "Value",
+                                                "required": true,
+                                                "validate": {
+                                                    "max": 4096
+                                                }
+                                            }
+                                        ],
+                                        "type": "array",
+                                        "label": "Custom headers",
+                                        "validate": {
+                                            "maxItems": 16
+                                        }
+                                    }
+                                ],
+                                "advanced": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}

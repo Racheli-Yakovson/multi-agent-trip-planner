@@ -1,0 +1,184 @@
+{
+  "run_id": "run_12ffdb12-ce58-4081-8169-0dcdae9099b8",
+  "scenario_id": "s3",
+  "status": "approved",
+  "budget_ok": true,
+  "schema_ok": true,
+  "budget": {
+    "total": 22515,
+    "lodging": 6240,
+    "transport": 13500,
+    "activities": 2775,
+    "per_traveler": "{\"noa\":555,\"dana\":555,\"itai\":555,\"ran\":555,\"yael\":555}"
+  },
+  "transport": {
+    "outbound": {
+      "id": "T-LON-F2",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "departure": "2027-03-21 13:30",
+      "arrival": "2027-03-21 17:00",
+      "notes": "טיסה ללונדון (אחה\"צ)"
+    },
+    "return": {
+      "id": "T-LON-R2",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "departure": "2027-03-25 17:30",
+      "arrival": "2027-03-25 23:00",
+      "notes": "טיסה מלונדון (ערב)"
+    }
+  },
+  "lodging": [
+    {
+      "hotel_id": "H-LON-3",
+      "room_id": "",
+      "check_in": "2027-03-21",
+      "check_out": "2027-03-25",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "restriction_notes": "לודג' תקציבי בצ'לסי, התאמה להורדת העלויות הכוללות בהתאם להערות התיקון"
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-21",
+      "items": [
+        {
+          "activity_id": "A-LON-01",
+          "title": "המוזיאון הבריטי",
+          "start_time": "18:00",
+          "end_time": "20:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "פעילות חינמית להפחתת העלויות"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-22",
+      "items": [
+        {
+          "activity_id": "A-LON-04",
+          "title": "הייד פארק וגני קנסינגטון",
+          "start_time": "10:00",
+          "end_time": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "פעילות חופשית ללא עלות"
+        },
+        {
+          "activity_id": "A-LON-05",
+          "title": "מסעדה הודית צמחונית",
+          "start_time": "13:30",
+          "end_time": "15:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "date": "2027-03-23",
+      "items": [
+        {
+          "activity_id": "A-LON-02",
+          "title": "גני קיו",
+          "start_time": "10:30",
+          "end_time": "13:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": ""
+        },
+        {
+          "activity_id": "A-LON-06",
+          "title": "סטייקהאוס בפאב",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "date": "2027-03-24",
+      "items": [
+        {
+          "activity_id": "A-LON-10",
+          "title": "שוק קמדן",
+          "start_time": "11:00",
+          "end_time": "14:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "כניסה חופשית"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "items": [
+        {
+          "activity_id": "A-LON-09",
+          "title": "שייט בתמזה",
+          "start_time": "11:00",
+          "end_time": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "פעילות לפני הטיסה חזרה"
+        }
+      ]
+    }
+  ],
+  "tradeoffs": "נבחרו לינה זולה יותר (H-LON-3) והפחתת פעילויות בתשלום בהתאם לדרישת התיקון לצמצום התקציב הכולל., היעד שנבחר הוא LON מתוך האפשרויות המאושרות, תוך שמירה על תאריכי ההתחלה והסיום המקוריים."
+}

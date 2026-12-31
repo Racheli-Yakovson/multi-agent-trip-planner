@@ -1,0 +1,72 @@
+{
+  "transport": {
+    "outbound": {
+      "id": "T-ETH-OUT-1",
+      "traveler_ids": ["noa", "dana", "itai"],
+      "departure": "2027-03-14T08:00",
+      "arrival": "2027-03-14T09:00",
+      "notes": "הלוך ליעד ETH"
+    },
+    "return": {
+      "id": "T-ETH-RET-1",
+      "traveler_ids": ["noa", "dana", "itai"],
+      "departure": "2027-03-16T19:00",
+      "arrival": "2027-03-16T20:00",
+      "notes": "חזור מהיעד ETH"
+    }
+  },
+  "lodging": [
+    {
+      "hotel_id": "H-ETH-1",
+      "room_id": "double",
+      "check_in": "2027-03-14",
+      "check_out": "2027-03-16",
+      "traveler_ids": ["noa", "dana", "itai"],
+      "restriction_notes": "המלון תומך במגבלת מדרגות עד 10 וכולל מעלית עבור דנה"
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-14",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "title": "שמורת האלמוגים",
+          "start_time": "10:30",
+          "end_time": "12:30",
+          "traveler_ids": ["noa", "dana", "itai"],
+          "notes": "מתאים למגבלת המדרגות של דנה (5 מדרגות) ולצמחונות של איתי"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "items": [
+        {
+          "activity_id": "A-ETH-02",
+          "title": "טיילת החוף הצפוני",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "traveler_ids": ["noa", "dana", "itai"],
+          "notes": "מתאים למגבלת המדרגות של דנה (0 מדרגות) ולצמחונות של איתי"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-16",
+      "items": [
+        {
+          "activity_id": "A-ETH-03",
+          "title": "המצפה התת-ימי",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "traveler_ids": ["noa", "dana", "itai"],
+          "notes": "מתאים למגבלת המדרגות של דנה (8 מדרגות) ולצמחונות של איתי"
+        }
+      ]
+    }
+  ],
+  "tradeoffs": [
+    "שובצה פעילות אחת בדיוק בכל יום בהתאם להנחיות התיקון, ללא חזרה על אותה פעילות וללא חריגה ממגבלת המדרגות של דנה ומגבלת התזונה של איתי."
+  ]
+}

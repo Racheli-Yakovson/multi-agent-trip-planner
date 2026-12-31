@@ -1,0 +1,70 @@
+{
+  "run_id": "test-agent3-eth-fail-01",
+  "buffer_minutes": 60,
+  "traveler_ids": ["noa", "dana", "itai"],
+  "transport": {
+    "outbound": {
+      "id": "T-ETH-OUT-1",
+      "traveler_ids": ["noa", "dana", "itai"],
+      "departure": "2027-03-14T08:00",
+      "arrival": "2027-03-14T09:00",
+      "notes": "הלוך ליעד ETH"
+    },
+    "return": {
+      "id": "T-ETH-RET-1",
+      "traveler_ids": ["noa", "dana", "itai"],
+      "departure": "2027-03-16T19:00",
+      "arrival": "2027-03-16T20:00",
+      "notes": "חזור מהיעד ETH"
+    }
+  },
+  "days": [
+    {
+      "date": "2027-03-14",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "title": "שמורת האלמוגים",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "traveler_ids": ["noa", "dana", "itai"],
+          "notes": "מרווח של 30 דקות בלבד אחרי הנחיתה - אמור להיתפס כ-transport_conflict"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "items": [
+        {
+          "activity_id": "A-ETH-02",
+          "title": "טיילת החוף הצפוני",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "traveler_ids": ["noa", "dana", "itai"],
+          "notes": "חופפת לפעילות הבאה"
+        },
+        {
+          "activity_id": "A-ETH-01",
+          "title": "שמורת האלמוגים",
+          "start_time": "11:00",
+          "end_time": "13:00",
+          "traveler_ids": ["noa", "dana", "itai"],
+          "notes": "גם כפילות של A-ETH-01 וגם חפיפת שעות עם A-ETH-02"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-16",
+      "items": [
+        {
+          "activity_id": "A-ETH-03",
+          "title": "המצפה התת-ימי",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "traveler_ids": ["noa", "dana", "itai"],
+          "notes": "תקין"
+        }
+      ]
+    }
+  ]
+}

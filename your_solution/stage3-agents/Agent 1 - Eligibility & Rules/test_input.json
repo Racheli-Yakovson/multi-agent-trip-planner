@@ -1,0 +1,37 @@
+{
+  "run_id": "test-agent1-s3-01",
+  "scenario_json": {
+    "scenario_id": "s3_test",
+    "return_date": "2027-03-20",
+    "destinations_allowed": ["Eilat", "London", "Athens"],
+    "travelers": [
+      {
+        "traveler_id": "t1",
+        "name": "Yael",
+        "passport_expiry": "2028-09-01",
+        "max_stairs": 20,
+        "dietary": ["kosher"]
+      },
+      {
+        "traveler_id": "t2",
+        "name": "Ran",
+        "passport_expiry": "2027-01-10",
+        "max_stairs": 5,
+        "dietary": ["vegetarian"]
+      }
+    ]
+  },
+  "rules_json": {
+    "abroad_only": false,
+    "require_passport_valid_after_return_days": 90,
+    "destination_rules": {
+      "Eilat": { "requires_passport": false, "max_stairs_supported": 15 },
+      "London": { "requires_passport": true, "max_stairs_supported": 30 },
+      "Athens": { "requires_passport": true, "max_stairs_supported": 10 }
+    },
+    "dietary_support": {
+      "kosher": ["Eilat", "London", "Athens"],
+      "vegetarian": ["Eilat", "London", "Athens"]
+    }
+  }
+}

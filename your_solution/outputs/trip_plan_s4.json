@@ -1,0 +1,34 @@
+{
+  "run_id": "run_2d99b12c-c7b1-4433-964e-5075437224db",
+  "scenario_id": "s4",
+  "status": "budget_or_schema_failed_max_retries",
+  "budget_ok": false,
+  "schema_ok": true,
+  "violated_constraints": [
+    {
+      "type": "group_budget_exceeded",
+      "field": "budget.total",
+      "traveler_id": "all",
+      "expected": 17000,
+      "actual": 20490,
+      "reason": "Total cost (20490) exceeds group cap (17000) by 3490."
+    }
+  ],
+  "alternatives": [
+    {
+      "option": "להגדיל תקציב קבוצתי או תקציב אישי למטייל/ים החורגים",
+      "relaxes": [
+        "group_budget_ils",
+        "personal_budget_ils"
+      ]
+    },
+    {
+      "option": "לבחור מלון זול יותר או לקצר ביום",
+      "relaxes": [
+        "lodging",
+        "trip.end_date"
+      ]
+    }
+  ],
+  "question_for_human": "המסלול לא עמד בתקציב או בסכמה אחרי 3 ניסיונות. איזה אילוץ תרצי לרכך?"
+}

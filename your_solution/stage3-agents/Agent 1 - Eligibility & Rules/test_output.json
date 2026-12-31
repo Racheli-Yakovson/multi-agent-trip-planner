@@ -1,0 +1,65 @@
+{
+  "eligible_destinations": [
+    "Eilat"
+  ],
+  "blocked_destinations": [
+    {
+      "destination": "London",
+      "reasons": [
+        "t2: Passport expires 2027-01-10, required >= 2027-06-18 for London."
+      ]
+    },
+    {
+      "destination": "Athens",
+      "reasons": [
+        "t2: Passport expires 2027-01-10, required >= 2027-06-18 for Athens."
+      ]
+    }
+  ],
+  "traveler_restrictions": [
+    {
+      "traveler_id": "t1",
+      "destination": "Eilat",
+      "status": "ok",
+      "reasons": []
+    },
+    {
+      "traveler_id": "t2",
+      "destination": "Eilat",
+      "status": "ok",
+      "reasons": []
+    },
+    {
+      "traveler_id": "t1",
+      "destination": "London",
+      "status": "ok",
+      "reasons": []
+    },
+    {
+      "traveler_id": "t2",
+      "destination": "London",
+      "status": "blocked",
+      "reasons": [
+        "Passport expires 2027-01-10, required >= 2027-06-18 for London."
+      ]
+    },
+    {
+      "traveler_id": "t1",
+      "destination": "Athens",
+      "status": "ok",
+      "reasons": []
+    },
+    {
+      "traveler_id": "t2",
+      "destination": "Athens",
+      "status": "blocked",
+      "reasons": [
+        "Passport expires 2027-01-10, required >= 2027-06-18 for Athens."
+      ]
+    }
+  ],
+  "notes": [
+    "t2 (London): Passport expires 2027-01-10, required >= 2027-06-18 for London.",
+    "t2 (Athens): Passport expires 2027-01-10, required >= 2027-06-18 for Athens."
+  ]
+}

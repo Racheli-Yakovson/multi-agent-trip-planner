@@ -1,0 +1,625 @@
+{
+    "name": "Agent 1 - Eligibility & Rules",
+    "flow": [
+        {
+            "id": 2,
+            "module": "http:MakeRequest",
+            "version": 4,
+            "parameters": {
+                "tlsType": "",
+                "authenticationType": "noAuth"
+            },
+            "mapper": {
+                "url": "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec",
+                "method": "post",
+                "headers": [
+                    {
+                        "name": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "timeout": "40",
+                "contentType": "json",
+                "inputMethod": "jsonString",
+                "shareCookies": false,
+                "parseResponse": true,
+                "allowRedirects": true,
+                "stopOnHttpError": true,
+                "jsonStringBodyContent": "{\r\n  \"scenario\": {{var.input.scenario_json}},\r\n  \"rules\": {{var.input.rules_json}}\r\n}",
+                "requestCompressedContent": true
+            },
+            "metadata": {
+                "designer": {
+                    "x": 249,
+                    "y": -18
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "3241f509097361"
+                },
+                "restore": {
+                    "expect": {
+                        "method": {
+                            "mode": "chose",
+                            "label": "POST"
+                        },
+                        "headers": {
+                            "mode": "chose",
+                            "items": [
+                                null
+                            ]
+                        },
+                        "contentType": {
+                            "label": "application/jsonEnter data in the JSON format, as a string or using a data structure."
+                        },
+                        "inputMethod": {
+                            "label": "JSON stringEnter the JSON body as a raw text string. If values contain JSON reserved characters, you must escape them manually."
+                        },
+                        "shareCookies": {
+                            "mode": "chose"
+                        },
+                        "parseResponse": {
+                            "mode": "chose"
+                        },
+                        "allowRedirects": {
+                            "mode": "chose"
+                        },
+                        "paginationType": {
+                            "label": "Empty"
+                        },
+                        "queryParameters": {
+                            "mode": "chose"
+                        },
+                        "stopOnHttpError": {
+                            "mode": "chose"
+                        },
+                        "requestCompressedContent": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "tlsType": {
+                            "label": "Empty"
+                        },
+                        "authenticationType": {
+                            "label": "No authenticationUse when no credentials are required for the request."
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "authenticationType",
+                        "type": "select",
+                        "label": "Authentication type",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "noAuth",
+                                "apiKeyConnection",
+                                "basicAuthConnection",
+                                "oAuth",
+                                "apiKey",
+                                "basicAuth"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "tlsType",
+                        "type": "select",
+                        "label": "Transport layer security (TLS)",
+                        "validate": {
+                            "enum": [
+                                "mTls",
+                                "tls"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "proxyKeychain",
+                        "type": "keychain:proxy",
+                        "label": "Proxy"
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "url",
+                        "type": "url",
+                        "label": "URL",
+                        "required": true
+                    },
+                    {
+                        "name": "method",
+                        "type": "select",
+                        "label": "Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "get",
+                                "head",
+                                "post",
+                                "put",
+                                "patch",
+                                "delete",
+                                "options"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "headers",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name",
+                                    "required": true,
+                                    "validate": {
+                                        "pattern": "^[-!#$%&'*+.^_`|~0-9A-Za-z]+$"
+                                    }
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Header"
+                        },
+                        "type": "array",
+                        "label": "Headers"
+                    },
+                    {
+                        "name": "queryParameters",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name",
+                                    "required": true
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Parameter"
+                        },
+                        "type": "array",
+                        "label": "Query parameters"
+                    },
+                    {
+                        "name": "contentType",
+                        "type": "select",
+                        "label": "Body content type",
+                        "validate": {
+                            "enum": [
+                                "json",
+                                "multipart",
+                                "urlEncoded",
+                                "custom"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "parseResponse",
+                        "type": "boolean",
+                        "label": "Parse response",
+                        "required": true
+                    },
+                    {
+                        "name": "stopOnHttpError",
+                        "type": "boolean",
+                        "label": "Return error if HTTP request fails",
+                        "required": true
+                    },
+                    {
+                        "name": "timeout",
+                        "type": "uinteger",
+                        "label": "Timeout",
+                        "validate": {
+                            "max": 300,
+                            "min": 1
+                        }
+                    },
+                    {
+                        "name": "allowRedirects",
+                        "type": "boolean",
+                        "label": "Allow redirects",
+                        "required": true
+                    },
+                    {
+                        "name": "shareCookies",
+                        "type": "boolean",
+                        "label": "Share cookies with other HTTP modules",
+                        "required": true
+                    },
+                    {
+                        "name": "requestCompressedContent",
+                        "type": "boolean",
+                        "label": "Request compressed content",
+                        "required": true
+                    },
+                    {
+                        "name": "inputMethod",
+                        "type": "select",
+                        "label": "Body input method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "dataStructure",
+                                "jsonString"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "jsonStringBodyContent",
+                        "type": "text",
+                        "label": "Body content",
+                        "required": true
+                    },
+                    {
+                        "name": "paginationType",
+                        "type": "select",
+                        "label": "Pagination type",
+                        "validate": {
+                            "enum": [
+                                "offsetBased",
+                                "pageBased",
+                                "urlBased",
+                                "tokenBased"
+                            ]
+                        }
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "data",
+                        "type": "any",
+                        "label": "Data"
+                    },
+                    {
+                        "name": "statusCode",
+                        "type": "number",
+                        "label": "Status Code"
+                    },
+                    {
+                        "name": "headers",
+                        "spec": [
+                            {
+                                "name": "content-length",
+                                "type": "text",
+                                "label": "Content-Length"
+                            },
+                            {
+                                "name": "content-encoding",
+                                "type": "text",
+                                "label": "Content-Encoding"
+                            },
+                            {
+                                "name": "content-type",
+                                "type": "text",
+                                "label": "Content-Type"
+                            },
+                            {
+                                "name": "server",
+                                "type": "text",
+                                "label": "Server"
+                            },
+                            {
+                                "name": "cache-control",
+                                "type": "text",
+                                "label": "Cache-Control"
+                            },
+                            {
+                                "name": "set-cookie",
+                                "spec": {
+                                    "type": "text"
+                                },
+                                "type": "array",
+                                "label": "Set-Cookie"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Headers"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4,
+            "module": "scenario-service:ReturnData",
+            "version": 2,
+            "parameters": {},
+            "mapper": {
+                "notes": "{{2.data.notes}}",
+                "blocked_destinations": "{{2.data.blocked_destinations}}",
+                "eligible_destinations": "{{2.data.eligible_destinations}}",
+                "traveler_restrictions": "{{2.data.traveler_restrictions}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 549,
+                    "y": -18
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "f665c1ec122ec7ea"
+                },
+                "restore": {
+                    "expect": {
+                        "notes": {
+                            "mode": "edit"
+                        },
+                        "blocked_destinations": {
+                            "mode": "edit",
+                            "items": [
+                                {
+                                    "reasons": {
+                                        "mode": "chose"
+                                    }
+                                }
+                            ]
+                        },
+                        "eligible_destinations": {
+                            "mode": "edit"
+                        },
+                        "traveler_restrictions": {
+                            "mode": "edit",
+                            "items": [
+                                {
+                                    "reasons": {
+                                        "mode": "chose"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "name": "eligible_destinations",
+                        "spec": {
+                            "name": "value",
+                            "type": "text",
+                            "required": true
+                        },
+                        "type": "array",
+                        "label": ""
+                    },
+                    {
+                        "name": "blocked_destinations",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "destination",
+                                    "type": "text",
+                                    "label": "Destination"
+                                },
+                                {
+                                    "name": "reasons",
+                                    "spec": {
+                                        "type": "text"
+                                    },
+                                    "type": "array",
+                                    "label": "Reasons"
+                                }
+                            ],
+                            "type": "collection",
+                            "required": true
+                        },
+                        "type": "array",
+                        "label": ""
+                    },
+                    {
+                        "name": "traveler_restrictions",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "traveler_id",
+                                    "type": "text",
+                                    "label": "Traveler ID"
+                                },
+                                {
+                                    "name": "destination",
+                                    "type": "text",
+                                    "label": "Destination"
+                                },
+                                {
+                                    "name": "status",
+                                    "type": "text",
+                                    "label": "Status"
+                                },
+                                {
+                                    "name": "reasons",
+                                    "spec": {
+                                        "type": "text"
+                                    },
+                                    "type": "array",
+                                    "label": "Reasons"
+                                }
+                            ],
+                            "type": "collection",
+                            "required": true
+                        },
+                        "type": "array",
+                        "label": "",
+                        "required": true
+                    },
+                    {
+                        "name": "notes",
+                        "spec": {
+                            "name": "value",
+                            "type": "text"
+                        },
+                        "type": "array",
+                        "label": ""
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    },
+    "io": {
+        "input_spec": [
+            {
+                "help": "",
+                "name": "scenario_json",
+                "type": "text",
+                "label": "",
+                "default": "",
+                "required": true,
+                "multiline": false
+            },
+            {
+                "help": "",
+                "name": "rules_json",
+                "type": "text",
+                "label": "",
+                "default": "",
+                "required": true,
+                "multiline": false
+            },
+            {
+                "help": "",
+                "name": "run_id",
+                "type": "text",
+                "label": "",
+                "default": "",
+                "required": false,
+                "multiline": false
+            }
+        ],
+        "output_spec": [
+            {
+                "help": "",
+                "name": "eligible_destinations",
+                "spec": {
+                    "type": "text",
+                    "default": "",
+                    "required": true,
+                    "multiline": false
+                },
+                "type": "array",
+                "label": "",
+                "required": false
+            },
+            {
+                "help": "",
+                "name": "blocked_destinations",
+                "spec": {
+                    "spec": [
+                        {
+                            "help": "",
+                            "name": "destination",
+                            "type": "text",
+                            "label": "Destination"
+                        },
+                        {
+                            "help": "",
+                            "name": "reasons",
+                            "spec": {
+                                "type": "text"
+                            },
+                            "type": "array",
+                            "label": "Reasons"
+                        }
+                    ],
+                    "type": "collection",
+                    "required": true
+                },
+                "type": "array",
+                "label": "",
+                "required": false
+            },
+            {
+                "help": "",
+                "name": "traveler_restrictions",
+                "spec": {
+                    "spec": [
+                        {
+                            "help": "",
+                            "name": "traveler_id",
+                            "type": "text",
+                            "label": "Traveler ID"
+                        },
+                        {
+                            "help": "",
+                            "name": "destination",
+                            "type": "text",
+                            "label": "Destination"
+                        },
+                        {
+                            "help": "",
+                            "name": "status",
+                            "type": "text",
+                            "label": "Status"
+                        },
+                        {
+                            "help": "",
+                            "name": "reasons",
+                            "spec": {
+                                "type": "text"
+                            },
+                            "type": "array",
+                            "label": "Reasons"
+                        }
+                    ],
+                    "type": "collection",
+                    "required": true
+                },
+                "type": "array",
+                "label": "",
+                "required": true
+            },
+            {
+                "help": "",
+                "name": "notes",
+                "spec": {
+                    "type": "text",
+                    "default": "",
+                    "required": false,
+                    "multiline": false
+                },
+                "type": "array",
+                "label": "",
+                "required": false
+            }
+        ]
+    }
+}

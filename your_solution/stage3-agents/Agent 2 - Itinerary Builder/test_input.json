@@ -1,0 +1,74 @@
+{
+  "eligible_destination": "ETH",
+  "start_date": "2027-03-14",
+  "end_date": "2027-03-16",
+  "revision_notes": "שבץ פעילות אחת בלבד בכל יום (סה\"כ 3 פעילויות לכל הטיול), ללא חזרה על אותו activity_id לאורך הטיול. ודא התאמה למגבלת המדרגות של דנה (max_steps: 10) ולצמחונות של איתי.",
+  "traveler_restrictions": [
+    {
+      "traveler_id": "noa",
+      "destination": "ETH",
+      "status": "ok",
+      "reasons": []
+    },
+    {
+      "traveler_id": "dana",
+      "destination": "ETH",
+      "status": "restricted",
+      "reasons": ["max_steps: 10"]
+    },
+    {
+      "traveler_id": "itai",
+      "destination": "ETH",
+      "status": "restricted",
+      "reasons": ["dietary: vegetarian"]
+    }
+  ],
+  "catalog_json": {
+    "destination": "ETH",
+    "transport": [
+      {
+        "id": "T-ETH-OUT-1",
+        "direction": "outbound",
+        "departure": "2027-03-14T08:00",
+        "arrival": "2027-03-14T09:00"
+      },
+      {
+        "id": "T-ETH-RET-1",
+        "direction": "return",
+        "departure": "2027-03-16T19:00",
+        "arrival": "2027-03-16T20:00"
+      }
+    ],
+    "hotels": [
+      {
+        "hotel_id": "H-ETH-1",
+        "room_id": "double",
+        "elevator": true,
+        "max_stairs_supported": 10
+      }
+    ],
+    "activities": [
+      {
+        "activity_id": "A-ETH-01",
+        "title": "שמורת האלמוגים",
+        "opening_hours": "09:00-17:00",
+        "vegetarian_ok": true,
+        "steps": 5
+      },
+      {
+        "activity_id": "A-ETH-02",
+        "title": "טיילת החוף הצפוני",
+        "opening_hours": "08:00-22:00",
+        "vegetarian_ok": true,
+        "steps": 0
+      },
+      {
+        "activity_id": "A-ETH-03",
+        "title": "המצפה התת-ימי",
+        "opening_hours": "09:00-16:00",
+        "vegetarian_ok": true,
+        "steps": 8
+      }
+    ]
+  }
+}

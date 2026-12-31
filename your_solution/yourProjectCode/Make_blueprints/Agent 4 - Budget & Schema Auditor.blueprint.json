@@ -1,0 +1,1088 @@
+{
+    "name": "Agent 4 - Budget & Schema Auditor",
+    "flow": [
+        {
+            "id": 6,
+            "module": "json:CreateJSON",
+            "version": 1,
+            "parameters": {
+                "type": 789464,
+                "space": ""
+            },
+            "mapper": {
+                "catalog": "{{var.input.catalog}}",
+                "itinerary": "{{var.input.itinerary}}",
+                "budget_caps": "{{var.input.budget_caps}}",
+                "traveler_ids": "{{var.input.traveler_ids}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": -592,
+                    "y": -59
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "fa4e8a8d3e76e4eb"
+                },
+                "restore": {
+                    "parameters": {
+                        "type": {
+                            "label": "My data structure"
+                        },
+                        "space": {
+                            "label": "Empty"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "type",
+                        "type": "udt",
+                        "label": "Data structure",
+                        "required": true
+                    },
+                    {
+                        "name": "space",
+                        "type": "select",
+                        "label": "Indentation",
+                        "validate": {
+                            "enum": [
+                                "tab",
+                                "2",
+                                "4"
+                            ]
+                        }
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "itinerary",
+                        "type": "text",
+                        "label": "Itinerary"
+                    },
+                    {
+                        "name": "catalog",
+                        "type": "text",
+                        "label": "Catalog"
+                    },
+                    {
+                        "name": "budget_caps",
+                        "type": "text",
+                        "label": "Budget caps"
+                    },
+                    {
+                        "name": "traveler_ids",
+                        "type": "text",
+                        "label": "Traveler ids"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 1,
+            "module": "http:MakeRequest",
+            "version": 4,
+            "parameters": {
+                "tlsType": "",
+                "authenticationType": "noAuth"
+            },
+            "mapper": {
+                "url": "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec",
+                "method": "post",
+                "headers": [
+                    {
+                        "name": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "timeout": "40",
+                "contentType": "json",
+                "inputMethod": "jsonString",
+                "shareCookies": false,
+                "parseResponse": true,
+                "allowRedirects": true,
+                "stopOnHttpError": true,
+                "jsonStringBodyContent": "{{6.json}}",
+                "requestCompressedContent": true
+            },
+            "metadata": {
+                "designer": {
+                    "x": -316,
+                    "y": -67
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "4361984f698ed4ca"
+                },
+                "restore": {
+                    "expect": {
+                        "method": {
+                            "mode": "chose",
+                            "label": "POST"
+                        },
+                        "headers": {
+                            "mode": "chose",
+                            "items": [
+                                null
+                            ]
+                        },
+                        "contentType": {
+                            "label": "application/jsonEnter data in the JSON format, as a string or using a data structure."
+                        },
+                        "inputMethod": {
+                            "label": "JSON stringEnter the JSON body as a raw text string. If values contain JSON reserved characters, you must escape them manually."
+                        },
+                        "shareCookies": {
+                            "mode": "chose"
+                        },
+                        "parseResponse": {
+                            "mode": "chose"
+                        },
+                        "allowRedirects": {
+                            "mode": "chose"
+                        },
+                        "paginationType": {
+                            "label": "Empty"
+                        },
+                        "queryParameters": {
+                            "mode": "chose"
+                        },
+                        "stopOnHttpError": {
+                            "mode": "chose"
+                        },
+                        "requestCompressedContent": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "tlsType": {
+                            "label": "Empty"
+                        },
+                        "authenticationType": {
+                            "label": "No authenticationUse when no credentials are required for the request."
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "authenticationType",
+                        "type": "select",
+                        "label": "Authentication type",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "noAuth",
+                                "apiKeyConnection",
+                                "basicAuthConnection",
+                                "oAuth",
+                                "apiKey",
+                                "basicAuth"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "tlsType",
+                        "type": "select",
+                        "label": "Transport layer security (TLS)",
+                        "validate": {
+                            "enum": [
+                                "mTls",
+                                "tls"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "proxyKeychain",
+                        "type": "keychain:proxy",
+                        "label": "Proxy"
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "url",
+                        "type": "url",
+                        "label": "URL",
+                        "required": true
+                    },
+                    {
+                        "name": "method",
+                        "type": "select",
+                        "label": "Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "get",
+                                "head",
+                                "post",
+                                "put",
+                                "patch",
+                                "delete",
+                                "options"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "headers",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name",
+                                    "required": true,
+                                    "validate": {
+                                        "pattern": "^[-!#$%&'*+.^_`|~0-9A-Za-z]+$"
+                                    }
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Header"
+                        },
+                        "type": "array",
+                        "label": "Headers"
+                    },
+                    {
+                        "name": "queryParameters",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name",
+                                    "required": true
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Parameter"
+                        },
+                        "type": "array",
+                        "label": "Query parameters"
+                    },
+                    {
+                        "name": "contentType",
+                        "type": "select",
+                        "label": "Body content type",
+                        "validate": {
+                            "enum": [
+                                "json",
+                                "multipart",
+                                "urlEncoded",
+                                "custom"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "parseResponse",
+                        "type": "boolean",
+                        "label": "Parse response",
+                        "required": true
+                    },
+                    {
+                        "name": "stopOnHttpError",
+                        "type": "boolean",
+                        "label": "Return error if HTTP request fails",
+                        "required": true
+                    },
+                    {
+                        "name": "timeout",
+                        "type": "uinteger",
+                        "label": "Timeout",
+                        "validate": {
+                            "max": 300,
+                            "min": 1
+                        }
+                    },
+                    {
+                        "name": "allowRedirects",
+                        "type": "boolean",
+                        "label": "Allow redirects",
+                        "required": true
+                    },
+                    {
+                        "name": "shareCookies",
+                        "type": "boolean",
+                        "label": "Share cookies with other HTTP modules",
+                        "required": true
+                    },
+                    {
+                        "name": "requestCompressedContent",
+                        "type": "boolean",
+                        "label": "Request compressed content",
+                        "required": true
+                    },
+                    {
+                        "name": "inputMethod",
+                        "type": "select",
+                        "label": "Body input method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "dataStructure",
+                                "jsonString"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "jsonStringBodyContent",
+                        "type": "text",
+                        "label": "Body content",
+                        "required": true
+                    },
+                    {
+                        "name": "paginationType",
+                        "type": "select",
+                        "label": "Pagination type",
+                        "validate": {
+                            "enum": [
+                                "offsetBased",
+                                "pageBased",
+                                "urlBased",
+                                "tokenBased"
+                            ]
+                        }
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "data",
+                        "type": "any",
+                        "label": "Data"
+                    },
+                    {
+                        "name": "statusCode",
+                        "type": "number",
+                        "label": "Status Code"
+                    },
+                    {
+                        "name": "headers",
+                        "spec": [
+                            {
+                                "name": "content-length",
+                                "type": "text",
+                                "label": "Content-Length"
+                            },
+                            {
+                                "name": "content-encoding",
+                                "type": "text",
+                                "label": "Content-Encoding"
+                            },
+                            {
+                                "name": "content-type",
+                                "type": "text",
+                                "label": "Content-Type"
+                            },
+                            {
+                                "name": "server",
+                                "type": "text",
+                                "label": "Server"
+                            },
+                            {
+                                "name": "cache-control",
+                                "type": "text",
+                                "label": "Cache-Control"
+                            },
+                            {
+                                "name": "set-cookie",
+                                "spec": {
+                                    "type": "text"
+                                },
+                                "type": "array",
+                                "label": "Set-Cookie"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Headers"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2,
+            "module": "json:ParseJSON",
+            "version": 1,
+            "parameters": {
+                "type": 781509
+            },
+            "mapper": {
+                "json": "{{1.data}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": -68,
+                    "y": -54
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "e91a821859b8285"
+                },
+                "restore": {
+                    "parameters": {
+                        "type": {
+                            "label": "My data structure"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "type",
+                        "type": "udt",
+                        "label": "Data structure"
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "json",
+                        "type": "text",
+                        "label": "JSON string",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "help": "",
+                        "name": "transport",
+                        "spec": [
+                            {
+                                "name": "outbound",
+                                "spec": [
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "ID"
+                                    },
+                                    {
+                                        "name": "traveler_ids",
+                                        "spec": {
+                                            "type": "text"
+                                        },
+                                        "type": "array",
+                                        "label": "Traveler ids"
+                                    },
+                                    {
+                                        "name": "departure",
+                                        "type": "text",
+                                        "label": "Departure"
+                                    },
+                                    {
+                                        "name": "arrival",
+                                        "type": "text",
+                                        "label": "Arrival"
+                                    },
+                                    {
+                                        "name": "notes",
+                                        "type": "text",
+                                        "label": "Notes"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Outbound"
+                            },
+                            {
+                                "name": "return",
+                                "spec": [
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "ID"
+                                    },
+                                    {
+                                        "name": "traveler_ids",
+                                        "spec": {
+                                            "type": "text"
+                                        },
+                                        "type": "array",
+                                        "label": "Traveler ids"
+                                    },
+                                    {
+                                        "name": "departure",
+                                        "type": "text",
+                                        "label": "Departure"
+                                    },
+                                    {
+                                        "name": "arrival",
+                                        "type": "text",
+                                        "label": "Arrival"
+                                    },
+                                    {
+                                        "name": "notes",
+                                        "type": "text",
+                                        "label": "Notes"
+                                    }
+                                ],
+                                "type": "collection",
+                                "label": "Return"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Transport"
+                    },
+                    {
+                        "help": "",
+                        "name": "lodging",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "name": "hotel_id",
+                                    "type": "text"
+                                },
+                                {
+                                    "name": "room_id",
+                                    "type": "text"
+                                },
+                                {
+                                    "name": "check_in",
+                                    "type": "text"
+                                },
+                                {
+                                    "name": "check_out",
+                                    "type": "text"
+                                },
+                                {
+                                    "name": "traveler_ids",
+                                    "spec": {
+                                        "type": "text"
+                                    },
+                                    "type": "array"
+                                },
+                                {
+                                    "name": "restriction_notes",
+                                    "type": "text"
+                                }
+                            ],
+                            "type": "collection"
+                        },
+                        "type": "array",
+                        "label": "Lodging"
+                    },
+                    {
+                        "help": "",
+                        "name": "days",
+                        "spec": {
+                            "spec": [
+                                {
+                                    "name": "date",
+                                    "type": "text"
+                                },
+                                {
+                                    "name": "items",
+                                    "spec": {
+                                        "spec": [
+                                            {
+                                                "name": "activity_id",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "title",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "start_time",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "end_time",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "traveler_ids",
+                                                "spec": {
+                                                    "type": "text"
+                                                },
+                                                "type": "array"
+                                            },
+                                            {
+                                                "name": "notes",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "type": "collection"
+                                    },
+                                    "type": "array"
+                                }
+                            ],
+                            "type": "collection"
+                        },
+                        "type": "array",
+                        "label": "Days"
+                    },
+                    {
+                        "help": "",
+                        "name": "tradeoffs",
+                        "spec": {
+                            "type": "text"
+                        },
+                        "type": "array",
+                        "label": "Tradeoffs"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 5,
+            "module": "scenario-service:ReturnData",
+            "version": 2,
+            "parameters": {},
+            "mapper": {
+                "budget": {
+                    "total": "{{2.budget.total}}",
+                    "lodging": "{{2.budget.lodging}}",
+                    "transport": "{{2.budget.transport}}",
+                    "activities": "{{2.budget.activities}}",
+                    "per_traveler": "{{2.budget.per_traveler}}"
+                },
+                "budget_ok": "{{2.budget_ok}}",
+                "schema_ok": "{{2.schema_ok}}",
+                "violations": "{{2.violations}}",
+                "revision_notes": "{{2.revision_notes}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 175,
+                    "y": -53
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "72621c31267626af"
+                },
+                "restore": {
+                    "expect": {
+                        "budget_ok": {
+                            "mode": "edit"
+                        },
+                        "schema_ok": {
+                            "mode": "edit"
+                        },
+                        "violations": {
+                            "mode": "edit"
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "name": "budget_ok",
+                        "type": "boolean",
+                        "label": "",
+                        "required": true
+                    },
+                    {
+                        "name": "schema_ok",
+                        "type": "boolean",
+                        "label": "",
+                        "required": true
+                    },
+                    {
+                        "name": "budget",
+                        "spec": [
+                            {
+                                "name": "transport",
+                                "type": "number",
+                                "label": "Transport"
+                            },
+                            {
+                                "name": "lodging",
+                                "type": "number",
+                                "label": "Lodging"
+                            },
+                            {
+                                "name": "activities",
+                                "type": "number",
+                                "label": "Activities"
+                            },
+                            {
+                                "name": "total",
+                                "type": "number",
+                                "label": "Total"
+                            },
+                            {
+                                "name": "per_traveler",
+                                "type": "text",
+                                "label": "Per traveler"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "",
+                        "required": true
+                    },
+                    {
+                        "name": "violations",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "budget_ok",
+                                    "type": "boolean",
+                                    "label": "Budget ok"
+                                },
+                                {
+                                    "name": "schema_ok",
+                                    "type": "boolean",
+                                    "label": "Schema ok"
+                                },
+                                {
+                                    "name": "budget",
+                                    "spec": [
+                                        {
+                                            "name": "transport",
+                                            "type": "number",
+                                            "label": "Transport"
+                                        },
+                                        {
+                                            "name": "lodging",
+                                            "type": "number",
+                                            "label": "Lodging"
+                                        },
+                                        {
+                                            "name": "activities",
+                                            "type": "number",
+                                            "label": "Activities"
+                                        },
+                                        {
+                                            "name": "total",
+                                            "type": "number",
+                                            "label": "Total"
+                                        },
+                                        {
+                                            "name": "per_traveler",
+                                            "spec": [
+                                                {
+                                                    "name": "t1",
+                                                    "type": "number",
+                                                    "label": "T 1"
+                                                },
+                                                {
+                                                    "name": "t2",
+                                                    "type": "number",
+                                                    "label": "T 2"
+                                                }
+                                            ],
+                                            "type": "collection",
+                                            "label": "Per traveler"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Budget"
+                                },
+                                {
+                                    "name": "violations",
+                                    "spec": {
+                                        "spec": [
+                                            {
+                                                "name": "type",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "field",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "traveler_id",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "expected",
+                                                "type": "number"
+                                            },
+                                            {
+                                                "name": "actual",
+                                                "type": "number"
+                                            },
+                                            {
+                                                "name": "reason",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "type": "collection"
+                                    },
+                                    "type": "array",
+                                    "label": "Violations"
+                                },
+                                {
+                                    "name": "revision_notes",
+                                    "type": "text",
+                                    "label": "Revision notes"
+                                }
+                            ],
+                            "type": "collection",
+                            "required": true
+                        },
+                        "type": "array",
+                        "label": "",
+                        "required": true
+                    },
+                    {
+                        "name": "revision_notes",
+                        "type": "text",
+                        "label": ""
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    },
+    "io": {
+        "input_spec": [
+            {
+                "help": "",
+                "name": "itinerary",
+                "type": "text",
+                "label": "",
+                "default": "",
+                "required": true,
+                "multiline": true
+            },
+            {
+                "help": "",
+                "name": "catalog",
+                "type": "text",
+                "label": "",
+                "default": "",
+                "required": true,
+                "multiline": true
+            },
+            {
+                "help": "",
+                "name": "budget_caps",
+                "type": "text",
+                "label": "",
+                "default": "",
+                "required": true,
+                "multiline": false
+            },
+            {
+                "help": "",
+                "name": "traveler_ids",
+                "type": "text",
+                "label": "",
+                "default": "",
+                "required": true,
+                "multiline": false
+            }
+        ],
+        "output_spec": [
+            {
+                "help": "",
+                "name": "budget_ok",
+                "type": "boolean",
+                "label": "",
+                "required": true
+            },
+            {
+                "help": "",
+                "name": "schema_ok",
+                "type": "boolean",
+                "label": "",
+                "required": true
+            },
+            {
+                "help": "",
+                "name": "budget",
+                "spec": [
+                    {
+                        "help": "",
+                        "name": "transport",
+                        "type": "number",
+                        "label": "Transport"
+                    },
+                    {
+                        "help": "",
+                        "name": "lodging",
+                        "type": "number",
+                        "label": "Lodging"
+                    },
+                    {
+                        "help": "",
+                        "name": "activities",
+                        "type": "number",
+                        "label": "Activities"
+                    },
+                    {
+                        "help": "",
+                        "name": "total",
+                        "type": "number",
+                        "label": "Total"
+                    },
+                    {
+                        "help": "",
+                        "name": "per_traveler",
+                        "type": "text",
+                        "label": "Per traveler",
+                        "default": "",
+                        "required": false,
+                        "multiline": false
+                    }
+                ],
+                "type": "collection",
+                "label": "",
+                "required": true
+            },
+            {
+                "help": "",
+                "name": "violations",
+                "spec": {
+                    "spec": [
+                        {
+                            "help": "",
+                            "name": "budget_ok",
+                            "type": "boolean",
+                            "label": "Budget ok"
+                        },
+                        {
+                            "help": "",
+                            "name": "schema_ok",
+                            "type": "boolean",
+                            "label": "Schema ok"
+                        },
+                        {
+                            "help": "",
+                            "name": "budget",
+                            "spec": [
+                                {
+                                    "name": "transport",
+                                    "type": "number",
+                                    "label": "Transport"
+                                },
+                                {
+                                    "name": "lodging",
+                                    "type": "number",
+                                    "label": "Lodging"
+                                },
+                                {
+                                    "name": "activities",
+                                    "type": "number",
+                                    "label": "Activities"
+                                },
+                                {
+                                    "name": "total",
+                                    "type": "number",
+                                    "label": "Total"
+                                },
+                                {
+                                    "name": "per_traveler",
+                                    "spec": [
+                                        {
+                                            "name": "t1",
+                                            "type": "number",
+                                            "label": "T 1"
+                                        },
+                                        {
+                                            "name": "t2",
+                                            "type": "number",
+                                            "label": "T 2"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Per traveler"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Budget"
+                        },
+                        {
+                            "help": "",
+                            "name": "violations",
+                            "spec": {
+                                "spec": [
+                                    {
+                                        "name": "type",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "field",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "traveler_id",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "expected",
+                                        "type": "number"
+                                    },
+                                    {
+                                        "name": "actual",
+                                        "type": "number"
+                                    },
+                                    {
+                                        "name": "reason",
+                                        "type": "text"
+                                    }
+                                ],
+                                "type": "collection"
+                            },
+                            "type": "array",
+                            "label": "Violations"
+                        },
+                        {
+                            "help": "",
+                            "name": "revision_notes",
+                            "type": "text",
+                            "label": "Revision notes"
+                        }
+                    ],
+                    "type": "collection",
+                    "required": true
+                },
+                "type": "array",
+                "label": "",
+                "required": true
+            },
+            {
+                "help": "",
+                "name": "revision_notes",
+                "type": "text",
+                "label": "",
+                "default": "",
+                "required": false,
+                "multiline": true
+            }
+        ]
+    }
+}

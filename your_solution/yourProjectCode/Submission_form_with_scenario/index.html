@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make Orchestrator — טופס שליחה ותצוגת ריצה</title>
+  <style>
+    :root {
+      --canvas: #eef3f7;
+      --paper: #ffffff;
+      --tint: #f6f9fb;
+      --ink: #13222d;
+      --muted: #5c7080;
+      --brand: #164a63;
+      --brand-2: #0f3648;
+      --line: #d4dfe8;
+      --ok-bg: #e6f4ee;
+      --ok-ink: #14533a;
+      --warn-bg: #fdf4e2;
+      --warn-ink: #7c520d;
+      --err-bg: #fbe9ec;
+      --err-ink: #8a1f2d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .topbar {
+      background: var(--brand);
+      color: #fff;
+      padding: 18px 24px;
+      border-bottom: 4px solid #8fc0d6;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar h1 { margin: 0; font-size: 1.35rem; font-weight: 700; }
+    .topbar p { margin: 2px 0 0; font-size: 0.88rem; color: #cde2ec; }
+    .badge-ver {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-family: ui-monospace, monospace;
+      direction: ltr;
+    }
+    .shell {
+      max-width: 1080px;
+      margin: 24px auto 64px;
+      padding: 0 18px;
+      display: grid;
+      gap: 18px;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .panel-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand);
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; color: #243947; }
+    input, textarea, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      background: var(--tint);
+      color: var(--ink);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid #8fc0d6;
+      outline-offset: 1px;
+      background: #fff;
+    }
+    input[readonly] { background: #e6edf2; color: var(--muted); }
+    textarea.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      min-height: 270px;
+      direction: ltr;
+      text-align: left;
+    }
+    .traveler-row {
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--brand);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: var(--tint);
+    }
+    .traveler-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    button {
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 10px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--brand-2); }
+    .btn-secondary { background: var(--tint); color: var(--ink); border-color: var(--line); }
+    .btn-secondary:hover:not(:disabled) { background: #e3ecf2; }
+    .btn-danger { background: var(--err-bg); color: var(--err-ink); border-color: #e2b8c0; padding: 6px 10px; font-size: 0.82rem; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .tab-btn { background: var(--tint); color: var(--muted); border-color: var(--line); }
+    .tab-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .status { padding: 12px 14px; border-radius: 7px; font-weight: 700; display: none; border: 1px solid transparent; }
+    .status.ok { display: block; background: var(--ok-bg); color: var(--ok-ink); border-color: #b7decb; }
+    .status.warn { display: block; background: var(--warn-bg); color: var(--warn-ink); border-color: #edd5a3; }
+    .status.err { display: block; background: var(--err-bg); color: var(--err-ink); border-color: #e2b8c0; }
+    .inline-row { display: flex; gap: 8px; align-items: center; }
+    .inline-row button { white-space: nowrap; }
+    .live-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .muted-note { color: var(--muted); font-size: 0.9rem; }
+
+    /* Report View inside the same page (supports Back button) */
+    #reportView { display: none; }
+    .report-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--brand); border-radius: 8px; padding: 12px 14px; }
+    .stat small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .stat strong { font-size: 1.05rem; }
+    .warn-banner { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #edd5a3; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-weight: 600; font-size: 0.9rem; }
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+    .card { background: var(--tint); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .code { font-family: ui-monospace, monospace; font-size: 0.78rem; background: #e3edf2; color: var(--brand); padding: 2px 7px; border-radius: 5px; direction: ltr; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .tag { font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 600; }
+    .tag.ghost { background: #fff; color: var(--ink); border: 1px solid #c6d4df; }
+    .day-grid { display: grid; gap: 8px; border-right: 3px solid #8fc0d6; padding-right: 14px; margin-bottom: 16px; }
+    .slot { background: var(--tint); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+    .time { font-family: ui-monospace, monospace; font-weight: 700; color: var(--brand); margin-left: 8px; direction: ltr; display: inline-block; }
+    .trace-step { display: flex; gap: 10px; align-items: flex-start; background: var(--tint); border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; margin-bottom: 8px; }
+    .num { min-width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
+    details.raw { margin-top: 10px; }
+    details.raw summary { cursor: pointer; font-size: 0.82rem; color: var(--muted); }
+    pre { margin: 8px 0 0; background: #0f1c24; color: #d8ecf6; padding: 12px; border-radius: 8px; overflow: auto; direction: ltr; text-align: left; font-size: 0.8rem; }
+    @media print { .no-print { display: none !important; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div>
+        <h1>שליחת קלטים ל-Webhook — סוכן ראשי (Make)</h1>
+        <p>שליחה ל-Make ותצוגת תוצאה מלאה עם חזרה מהירה לטופס</p>
+      </div>
+      <span class="badge-ver">LIGHT-SHEET · V6</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- FORM VIEW -->
+    <div id="formView">
+      <section class="panel" style="margin-bottom:18px;">
+        <div class="panel-title">חיבור ומזהה ריצה</div>
+        <div class="grid-2">
+          <div>
+            <label for="webhookUrl">כתובת Webhook (Make)</label>
+            <input id="webhookUrl" type="url" dir="ltr" placeholder="https://hook.eu1.make.com/..." />
+          </div>
+          <div>
+            <label for="runId">מזהה ריצה (run_id)</label>
+            <div class="inline-row">
+              <input id="runId" type="text" dir="ltr" readonly />
+              <button type="button" class="btn-secondary" id="regenBtn" onclick="regenerateRunId()">חדש</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom:18px;">
+        <div class="panel-title">נתוני התרחיש</div>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tabFormBtn" onclick="switchTab('form')">טופס שדות</button>
+          <button type="button" class="tab-btn" id="tabJsonBtn" onclick="switchTab('json')">JSON ישיר</button>
+        </div>
+
+        <div id="formMode">
+          <div class="grid-2">
+            <div><label for="scenarioId">מזהה תרחיש (scenario_id)</label><input id="scenarioId" type="text" value="s2" /></div>
+            <div><label for="title">כותרת (title)</label><input id="title" type="text" value="תרחיש 2: סוף שבוע עמוס" /></div>
+            <div><label for="today">היום (today)</label><input id="today" type="date" value="2026-12-20" /></div>
+            <div><label for="origin">מוצא (origin)</label><input id="origin" type="text" value="TLV" /></div>
+            <div><label for="startDate">תאריך התחלה (start_date)</label><input id="startDate" type="date" value="2027-03-11" /></div>
+            <div><label for="endDate">תאריך סיום (end_date)</label><input id="endDate" type="date" value="2027-03-15" /></div>
+            <div><label for="destinationsAllowed">יעדים מותרים (מופרד בפסיקים)</label><input id="destinationsAllowed" type="text" dir="ltr" value="ETH, ATH, LON" /></div>
+            <div><label for="groupBudget">תקציב קבוצתי (group_budget_ils)</label><input id="groupBudget" type="number" min="0" value="17500" /></div>
+            <div>
+              <label for="abroadOnly">חו"ל בלבד (abroad_only)</label>
+              <select id="abroadOnly">
+                <option value="false" selected>false</option>
+                <option value="true">true</option>
+              </select>
+            </div>
+            <div><label for="currency">מטבע (currency)</label><input id="currency" type="text" value="ILS" /></div>
+            <div><label for="maxRetries">מקסימום ניסיונות (max_retries)</label><input id="maxRetries" type="number" min="0" value="3" /></div>
+            <div><label for="bufferMinutes">מרווח תחבורה בדקות (buffer_minutes)</label><input id="bufferMinutes" type="number" min="0" value="60" /></div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label for="story">סיפור התרחיש (story)</label>
+            <input id="story" type="text" value="הפעם הטיול נמשך על פני סוף שבוע, והתקציב צמוד יותר. איתי רוצה לצאת בערב, נועה רוצה שקט, ורן לא יכול לעבור את התקרה שלו." />
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--line);margin:18px 0;" />
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <label style="margin:0;">מטיילים (travelers)</label>
+            <button type="button" class="btn-secondary" id="addTravelerBtn" onclick="addTraveler()">+ הוסף מטייל</button>
+          </div>
+          <div id="travelersContainer"></div>
+        </div>
+
+        <div id="jsonMode" style="display:none;">
+          <label for="rawJson">גוף הבקשה (JSON — Payload של ה-Webhook או תרחיש s1..s4)</label>
+          <textarea id="rawJson" class="mono"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-primary" id="sendBtn" onclick="sendWebhook()">שלח ל-Webhook</button>
+          <button type="button" class="btn-danger" id="cancelBtn" onclick="cancelRequest()" style="display:none;">בטל בקשה</button>
+          <button type="button" class="btn-secondary" id="syncBtn" onclick="syncFormToJson()">סנכרן טופס ← JSON</button>
+          <button type="button" class="btn-secondary" id="copyBtn" onclick="copyJson()">העתק JSON</button>
+          <button type="button" class="btn-secondary" id="resetBtn" onclick="resetDefaults()">איפוס לברירת מחדל</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div id="statusBox" class="status"></div>
+        <div class="live-bar" style="margin-top:8px;">
+          <span class="muted-note" id="liveHint">התוצאה נפתחת מיד באותה לשונית — אפשר לחזור לטופס עם חץ אחורה בדפדפן או עם כפתור "חזרה לטופס".</span>
+          <button type="button" class="btn-primary" id="openReportBtn" onclick="showReportView(true)" style="display:none;">הצג דוח אחרון</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- REPORT VIEW (same tab, full browser Back support) -->
+    <div id="reportView">
+      <div class="report-toolbar no-print">
+        <button type="button" class="btn-secondary" onclick="goBackToForm()">→ חזרה לטופס</button>
+        <button type="button" class="btn-primary" onclick="window.print()">הדפס / שמור PDF</button>
+      </div>
+      <div id="reportContent"></div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "make_orchestrator_webhook_form_v6";
+    const REQUEST_TIMEOUT_MS = 120000;
+    let currentTab = "form";
+    let isSending = false;
+    let activeController = null;
+    let lastParsedResponse = null;
+    let lastSentPayload = null;
+    let lastRawResponseText = "";
+
+    const DEFAULT_TRAVELERS = [
+      { id: "noa", name: "נועה", passport_expires: "2030-08-01", max_steps: null, dietary: [], personal_budget_ils: null, wishes: ["שקט", "טבע"], notes: "מארגנת הטיול" },
+      { id: "dana", name: "דנה", passport_expires: "2031-02-15", max_steps: 10, dietary: [], personal_budget_ils: null, wishes: [], notes: "לא יכולה לעלות על יותר מ-10 מדרגות" },
+      { id: "itai", name: "איתי", passport_expires: "2029-11-30", max_steps: null, dietary: ["vegetarian"], personal_budget_ils: null, wishes: ["חיי לילה"], notes: "צמחוני" },
+      { id: "ran", name: "רן", passport_expires: "2030-05-10", max_steps: null, dietary: [], personal_budget_ils: 3200, wishes: [], notes: "תקציב אישי מוגבל" },
+      { id: "yael", name: "יעל", passport_expires: "2027-05-20", max_steps: null, dietary: [], personal_budget_ils: null, wishes: [], notes: "הדרכון פג ב-20 במאי 2027" }
+    ];
+
+    function generateRunId() {
+      if (crypto && typeof crypto.randomUUID === "function") return `run_${crypto.randomUUID()}`;
+      return `run_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function escapeAttr(val) {
+      return String(val ?? "").replace(/"/g, "&quot;");
+    }
+
+    function escHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function parseDestinations() {
+      return document.getElementById("destinationsAllowed").value
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    function buildBudgetCaps(groupBudget, travelers) {
+      const perTraveler = {};
+      for (const t of travelers) {
+        if (t.personal_budget_ils !== null && t.personal_budget_ils !== undefined && !Number.isNaN(Number(t.personal_budget_ils))) {
+          perTraveler[t.id] = Number(t.personal_budget_ils);
+        }
+      }
+      const caps = { group_max: Number(groupBudget || 0) };
+      if (Object.keys(perTraveler).length > 0) caps.per_traveler = perTraveler;
+      return caps;
+    }
+
+    function buildScenarioObject(runId) {
+      const travelers = getTravelersFromForm();
+      const destinations = parseDestinations();
+      const groupBudget = Number(document.getElementById("groupBudget").value || 0);
+      return {
+        run_id: runId,
+        scenario_id: document.getElementById("scenarioId").value.trim() || "s2",
+        title: document.getElementById("title").value.trim(),
+        story: document.getElementById("story").value.trim(),
+        today: document.getElementById("today").value,
+        trip: {
+          start_date: document.getElementById("startDate").value,
+          end_date: document.getElementById("endDate").value,
+          origin: document.getElementById("origin").value.trim() || "TLV"
+        },
+        group_budget_ils: groupBudget,
+        abroad_only: document.getElementById("abroadOnly").value === "true",
+        currency: document.getElementById("currency").value.trim() || "ILS",
+        destinations_allowed: destinations,
+        destination: destinations[0] || "",
+        travelers,
+        buffer_minutes: Number(document.getElementById("bufferMinutes").value || 60)
+      };
+    }
+
+    function buildPayloadFromForm(runIdOverride) {
+      const runId = runIdOverride || document.getElementById("runId").value || generateRunId();
+      const scenarioObj = buildScenarioObject(runId);
+      return {
+        ...scenarioObj,
+        scenario_json: JSON.stringify(scenarioObj),
+        budget_caps: buildBudgetCaps(scenarioObj.group_budget_ils, scenarioObj.travelers),
+        max_retries: Number(document.getElementById("maxRetries").value || 3)
+      };
+    }
+
+    function safeJsonParse(val) {
+      if (typeof val !== "string") return { ok: false, value: val };
+      try {
+        return { ok: true, value: JSON.parse(val) };
+      } catch {
+        return { ok: false, value: val };
+      }
+    }
+
+    function normalizeIncomingJson(obj, freshRunId) {
+      let base = obj && typeof obj === "object" ? { ...obj } : {};
+      if (typeof base.scenario_json === "string") {
+        const innerRes = safeJsonParse(base.scenario_json);
+        if (innerRes.ok && innerRes.value && typeof innerRes.value === "object") {
+          base = { ...innerRes.value, ...base };
+        }
+      }
+      base.run_id = freshRunId;
+      const scenarioCopy = { ...base };
+      delete scenarioCopy.scenario_json;
+      delete scenarioCopy.budget_caps;
+      delete scenarioCopy.max_retries;
+      base.scenario_json = JSON.stringify(scenarioCopy);
+      base.max_retries = Number(base.max_retries ?? document.getElementById("maxRetries").value ?? 3);
+      if (!base.budget_caps || typeof base.budget_caps !== "object") {
+        base.budget_caps = buildBudgetCaps(base.group_budget_ils || 0, Array.isArray(base.travelers) ? base.travelers : []);
+      }
+      return base;
+    }
+
+    function regenerateRunId() {
+      if (isSending) return;
+      const newId = generateRunId();
+      document.getElementById("runId").value = newId;
+      if (currentTab === "json") {
+        const parsedRes = safeJsonParse(document.getElementById("rawJson").value);
+        if (parsedRes.ok) {
+          const parsed = normalizeIncomingJson(parsedRes.value, newId);
+          document.getElementById("rawJson").value = JSON.stringify(parsed, null, 2);
+        }
+      }
+      saveState();
+    }
+
+    function renderTravelers(list) {
+      const container = document.getElementById("travelersContainer");
+      container.innerHTML = "";
+      list.forEach((t, idx) => {
+        const dietaryStr = Array.isArray(t.dietary) ? t.dietary.join(", ") : String(t.dietary ?? "");
+        const wishesStr = Array.isArray(t.wishes) ? t.wishes.join(", ") : String(t.wishes ?? "");
+        const div = document.createElement("div");
+        div.className = "traveler-row";
+        div.innerHTML = `
+          <div class="traveler-head">
+            <span>מטייל #${idx + 1}</span>
+            <button type="button" class="btn-danger" onclick="removeTraveler(${idx})">הסר</button>
+          </div>
+          <div class="grid-2">
+            <div><label>מזהה (id)</label><input type="text" class="t-id" value="${escapeAttr(t.id)}" /></div>
+            <div><label>שם (name)</label><input type="text" class="t-name" value="${escapeAttr(t.name)}" /></div>
+            <div><label>תוקף דרכון (passport_expires)</label><input type="date" class="t-passport" value="${escapeAttr(t.passport_expires)}" /></div>
+            <div><label>מקסימום מדרגות (max_steps)</label><input type="number" min="0" class="t-stairs" value="${escapeAttr(t.max_steps ?? "")}" placeholder="ריק = ללא הגבלה" /></div>
+            <div><label>הגבלות תזונה (מופרד בפסיקים)</label><input type="text" class="t-dietary" value="${escapeAttr(dietaryStr)}" placeholder="vegetarian, kosher" /></div>
+            <div><label>תקציב אישי (personal_budget_ils)</label><input type="number" min="0" class="t-budget" value="${escapeAttr(t.personal_budget_ils ?? "")}" placeholder="ריק = ללא תקרה" /></div>
+            <div><label>העדפות (wishes)</label><input type="text" class="t-wishes" value="${escapeAttr(wishesStr)}" /></div>
+            <div><label>הערות (notes)</label><input type="text" class="t-notes" value="${escapeAttr(t.notes)}" /></div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function getTravelersFromForm() {
+      return [...document.querySelectorAll(".traveler-row")].map((row) => {
+        const stairsRaw = row.querySelector(".t-stairs").value.trim();
+        const budgetRaw = row.querySelector(".t-budget").value.trim();
+        return {
+          id: row.querySelector(".t-id").value.trim(),
+          name: row.querySelector(".t-name").value.trim(),
+          passport_expires: row.querySelector(".t-passport").value,
+          max_steps: stairsRaw === "" ? null : Number(stairsRaw),
+          dietary: row.querySelector(".t-dietary").value.split(",").map((s) => s.trim()).filter(Boolean),
+          personal_budget_ils: budgetRaw === "" ? null : Number(budgetRaw),
+          wishes: row.querySelector(".t-wishes").value.split(",").map((s) => s.trim()).filter(Boolean),
+          notes: row.querySelector(".t-notes").value.trim()
+        };
+      });
+    }
+
+    function addTraveler() {
+      if (isSending) return;
+      const current = getTravelersFromForm();
+      current.push({ id: `t${current.length + 1}`, name: "", passport_expires: "2028-06-01", max_steps: 10, dietary: [], personal_budget_ils: null, wishes: [], notes: "" });
+      renderTravelers(current);
+      saveState();
+    }
+
+    function removeTraveler(index) {
+      if (isSending) return;
+      const current = getTravelersFromForm();
+      if (current.length <= 1) return;
+      current.splice(index, 1);
+      renderTravelers(current);
+      saveState();
+    }
+
+    function syncFormToJson() {
+      if (isSending) return;
+      document.getElementById("rawJson").value = JSON.stringify(buildPayloadFromForm(), null, 2);
+      saveState();
+    }
+
+    function switchTab(tab) {
+      if (isSending) return;
+      if (tab === "json" && currentTab === "form") syncFormToJson();
+      currentTab = tab;
+      document.getElementById("formMode").style.display = tab === "form" ? "block" : "none";
+      document.getElementById("jsonMode").style.display = tab === "json" ? "block" : "none";
+      document.getElementById("tabFormBtn").classList.toggle("active", tab === "form");
+      document.getElementById("tabJsonBtn").classList.toggle("active", tab === "json");
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        webhookUrl: document.getElementById("webhookUrl").value.trim(),
+        runId: document.getElementById("runId").value,
+        scenarioId: document.getElementById("scenarioId").value,
+        title: document.getElementById("title").value,
+        story: document.getElementById("story").value,
+        today: document.getElementById("today").value,
+        origin: document.getElementById("origin").value,
+        startDate: document.getElementById("startDate").value,
+        endDate: document.getElementById("endDate").value,
+        destinationsAllowed: document.getElementById("destinationsAllowed").value,
+        groupBudget: document.getElementById("groupBudget").value,
+        abroadOnly: document.getElementById("abroadOnly").value,
+        currency: document.getElementById("currency").value,
+        maxRetries: document.getElementById("maxRetries").value,
+        bufferMinutes: document.getElementById("bufferMinutes").value,
+        travelers: getTravelersFromForm(),
+        rawJson: document.getElementById("rawJson").value
+      }));
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        document.getElementById("runId").value = generateRunId();
+        renderTravelers(DEFAULT_TRAVELERS);
+        syncFormToJson();
+        return;
+      }
+      const parsedRes = safeJsonParse(raw);
+      if (!parsedRes.ok || !parsedRes.value) {
+        document.getElementById("runId").value = generateRunId();
+        renderTravelers(DEFAULT_TRAVELERS);
+        syncFormToJson();
+        return;
+      }
+      const s = parsedRes.value;
+      document.getElementById("webhookUrl").value = s.webhookUrl || "";
+      document.getElementById("runId").value = s.runId || generateRunId();
+      document.getElementById("scenarioId").value = s.scenarioId || "s2";
+      document.getElementById("title").value = s.title || "תרחיש 2: סוף שבוע עמוס";
+      document.getElementById("story").value = s.story || "";
+      document.getElementById("today").value = s.today || "2026-12-20";
+      document.getElementById("origin").value = s.origin || "TLV";
+      document.getElementById("startDate").value = s.startDate || "2027-03-11";
+      document.getElementById("endDate").value = s.endDate || "2027-03-15";
+      document.getElementById("destinationsAllowed").value = s.destinationsAllowed || "ETH, ATH, LON";
+      document.getElementById("groupBudget").value = s.groupBudget ?? 17500;
+      document.getElementById("abroadOnly").value = s.abroadOnly || "false";
+      document.getElementById("currency").value = s.currency || "ILS";
+      document.getElementById("maxRetries").value = s.maxRetries ?? 3;
+      document.getElementById("bufferMinutes").value = s.bufferMinutes ?? 60;
+      renderTravelers(Array.isArray(s.travelers) && s.travelers.length ? s.travelers : DEFAULT_TRAVELERS);
+      document.getElementById("rawJson").value = s.rawJson || JSON.stringify(buildPayloadFromForm(), null, 2);
+    }
+
+    function resetDefaults() {
+      if (isSending) return;
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("runId").value = generateRunId();
+      document.getElementById("scenarioId").value = "s2";
+      document.getElementById("title").value = "תרחיש 2: סוף שבוע עמוס";
+      document.getElementById("story").value = "הפעם הטיול נמשך על פני סוף שבוע, והתקציב צמוד יותר. איתי רוצה לצאת בערב, נועה רוצה שקט, ורן לא יכול לעבור את התקרה שלו.";
+      document.getElementById("today").value = "2026-12-20";
+      document.getElementById("origin").value = "TLV";
+      document.getElementById("startDate").value = "2027-03-11";
+      document.getElementById("endDate").value = "2027-03-15";
+      document.getElementById("destinationsAllowed").value = "ETH, ATH, LON";
+      document.getElementById("groupBudget").value = 17500;
+      document.getElementById("abroadOnly").value = "false";
+      document.getElementById("currency").value = "ILS";
+      document.getElementById("maxRetries").value = 3;
+      document.getElementById("bufferMinutes").value = 60;
+      renderTravelers(DEFAULT_TRAVELERS);
+      syncFormToJson();
+    }
+
+    async function copyJson() {
+      const text = currentTab === "json" ? document.getElementById("rawJson").value : JSON.stringify(buildPayloadFromForm(), null, 2);
+      await navigator.clipboard.writeText(text);
+      setStatus("ok", "ה-JSON הועתק ללוח.");
+    }
+
+    async function copyFullResponse(btn) {
+      const pre = document.getElementById("fullJsonPre");
+      if (!pre) return;
+      await navigator.clipboard.writeText(pre.textContent);
+      const prev = btn.textContent;
+      btn.textContent = "הועתק!";
+      setTimeout(() => { btn.textContent = prev; }, 1200);
+    }
+
+    function downloadFullResponse() {
+      const pre = document.getElementById("fullJsonPre");
+      if (!pre) return;
+      const sid = lastSentPayload?.scenario_id || document.getElementById("scenarioId")?.value?.trim() || "result";
+      const blob = new Blob([pre.textContent], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `full_response_${sid}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function setStatus(type, msg) {
+      const box = document.getElementById("statusBox");
+      box.className = `status ${type}`;
+      box.textContent = msg;
+    }
+
+    function setBusy(busy) {
+      isSending = busy;
+      for (const id of ["sendBtn", "regenBtn", "addTravelerBtn", "syncBtn", "copyBtn", "resetBtn", "tabFormBtn", "tabJsonBtn"]) {
+        document.getElementById(id).disabled = busy;
+      }
+      document.getElementById("sendBtn").textContent = busy ? "ממתין ל-Make..." : "שלח ל-Webhook";
+      document.getElementById("cancelBtn").style.display = busy ? "inline-block" : "none";
+    }
+
+    function cancelRequest() {
+      if (activeController) activeController.abort();
+    }
+
+    function unescapeJsonSlashes(str) {
+      let s = String(str ?? "");
+      for (let i = 0; i < 4; i++) {
+        const next = s
+          .replace(/\\"/g, '"')
+          .replace(/\\n/g, "\n")
+          .replace(/\\r/g, "\r")
+          .replace(/\\t/g, "\t")
+          .replace(/\\\\/g, "\\");
+        if (next === s) break;
+        s = next;
+      }
+      return s;
+    }
+
+    function extractBalancedJson(str, startIdx) {
+      let depth = 0, inStr = false, escaped = false;
+      for (let i = startIdx; i < str.length; i++) {
+        const ch = str[i];
+        if (escaped) { escaped = false; continue; }
+        if (ch === "\\") { escaped = true; continue; }
+        if (ch === '"') { inStr = !inStr; continue; }
+        if (inStr) continue;
+        if (ch === "{" || ch === "[") depth++;
+        else if (ch === "}" || ch === "]") {
+          depth--;
+          if (depth === 0) {
+            const slice = str.slice(startIdx, i + 1);
+            const direct = safeJsonParse(slice);
+            if (direct.ok) return { obj: direct.value, endIdx: i + 1 };
+            const unescaped = safeJsonParse(unescapeJsonSlashes(slice));
+            if (unescaped.ok) return { obj: unescaped.value, endIdx: i + 1 };
+            return null;
+          }
+        }
+      }
+      return null;
+    }
+
+    function extractFieldJson(rawText, key) {
+      const re = new RegExp(`"${key}"\\s*:\\s*([\\{\\[])`);
+      const m = rawText.match(re);
+      if (!m) return null;
+      const res = extractBalancedJson(rawText, m.index + m[0].length - 1);
+      return res ? res.obj : null;
+    }
+
+    function parseMakeResponse(rawText) {
+      const trimmed = String(rawText ?? "").trim();
+      if (!trimmed) throw new Error("תגובה ריקה");
+      const direct = safeJsonParse(trimmed);
+      if (direct.ok && direct.value && typeof direct.value === "object") {
+        return { ...direct.value, traceTruncated: false };
+      }
+
+      const runIdMatch = trimmed.match(/"run_id"\s*:\s*"([^"]+)"/);
+      const statusMatch = trimmed.match(/"status"\s*:\s*"([^"]+)"/);
+      const budgetOkMatch = trimmed.match(/"budget_ok"\s*:\s*(true|false)/i);
+      const schemaOkMatch = trimmed.match(/"schema_ok"\s*:\s*(true|false)/i);
+
+      const transport = extractFieldJson(trimmed, "transport");
+      const lodging = extractFieldJson(trimmed, "lodging");
+      const days = extractFieldJson(trimmed, "days");
+
+      const traceObj = extractFieldJson(trimmed, "trace");
+      let trace = "";
+      let traceTruncated = false;
+
+      if (traceObj !== null) {
+        trace = typeof traceObj === "string" ? traceObj : JSON.stringify(traceObj);
+      } else {
+        const traceKeyIdx = trimmed.search(/"trace"\s*:/);
+        if (traceKeyIdx !== -1) {
+          const colonIdx = trimmed.indexOf(":", traceKeyIdx);
+          let tail = trimmed.slice(colonIdx + 1).trim();
+          if (tail.startsWith('"')) tail = tail.slice(1);
+          tail = tail.replace(/\}\s*$/, "");
+          trace = unescapeJsonSlashes(tail);
+          traceTruncated = true;
+        }
+      }
+
+      if (!transport && !lodging && !days && !statusMatch && !trace) {
+        throw new Error("לא זוהו שדות תוכנית טיול בתגובה");
+      }
+
+      return {
+        run_id: runIdMatch ? runIdMatch[1] : "",
+        status: statusMatch ? statusMatch[1] : "unknown",
+        budget_ok: budgetOkMatch ? budgetOkMatch[1].toLowerCase() === "true" : false,
+        schema_ok: schemaOkMatch ? schemaOkMatch[1].toLowerCase() === "true" : false,
+        transport: transport || {},
+        lodging: lodging || null,
+        days: Array.isArray(days) ? days : [],
+        trace,
+        traceTruncated
+      };
+    }
+
+    function tryParseEmbeddedScenario(val) {
+      if (typeof val !== "string") return null;
+      const cleaned = unescapeJsonSlashes(val).trim();
+      if (!cleaned.startsWith("{")) return null;
+      const res = safeJsonParse(cleaned);
+      return res.ok ? res.value : null;
+    }
+
+    function extractAgentName(text) {
+      const m = String(text ?? "").match(/\b(agent_\d+)\b/i);
+      if (m) return m[1].toLowerCase();
+      const pipeMatch = String(text ?? "").match(/\|\s*([^:|]+):/);
+      if (pipeMatch) return pipeMatch[1].trim();
+      return "trace";
+    }
+
+    function extractTag(text) {
+      const t = String(text ?? "");
+      if (/\bapproved\b/i.test(t)) return "approved";
+      if (/\bfail(ed)?\b|\bblocked\b/i.test(t)) return "fail";
+      if (/\bpass\b/i.test(t)) return "pass";
+      if (/\bdone\b/i.test(t)) return "done";
+      return "note";
+    }
+
+    function parseTraceString(traceRaw) {
+      const rawStr = unescapeJsonSlashes(String(traceRaw ?? "")).trim();
+      if (!rawStr) return { events: [], embeddedScenario: null, rawItems: [] };
+
+      const segments = rawStr.split("||").map((s) => s.trim()).filter(Boolean);
+      const events = [];
+      const rawItems = [];
+      let embeddedScenario = null;
+
+      for (const seg of segments) {
+        let cursor = 0;
+        let foundAny = false;
+
+        while (cursor < seg.length) {
+          const braceIdx = seg.indexOf("{", cursor);
+          if (braceIdx === -1) break;
+
+          const extracted = extractBalancedJson(seg, braceIdx);
+          if (!extracted) break;
+
+          foundAny = true;
+          const obj = extracted.obj;
+          rawItems.push(obj);
+          const emb = tryParseEmbeddedScenario(obj.run_id);
+          if (emb) embeddedScenario = emb;
+          const blockedCount = Array.isArray(obj.blocked) ? obj.blocked.length : 0;
+          events.push({
+            round: obj.round ?? 1,
+            agent: obj.agent || "agent",
+            tag: blockedCount ? "fail" : "step",
+            summary: obj.eligible_count !== undefined
+              ? `סוננו תרחישים · מתאימים: ${obj.eligible_count} · חסומים: ${blockedCount}`
+              : (Array.isArray(obj.notes) && obj.notes.length ? obj.notes.join(" · ") : "הרצת שלב")
+          });
+
+          const tail = seg.slice(extracted.endIdx).replace(/^[\s",]+/, "").trim();
+          if (tail) {
+            rawItems.push(tail);
+            const roundMatch = tail.match(/Round\s+(\d+)/i);
+            events.push({
+              round: roundMatch ? Number(roundMatch[1]) : (obj.round ?? 1),
+              agent: extractAgentName(tail),
+              tag: extractTag(tail),
+              summary: tail
+            });
+          }
+          cursor = seg.length;
+        }
+
+        if (!foundAny) {
+          const cleanText = seg.replace(/^"+|"+$/g, "").trim();
+          if (!cleanText) continue;
+          rawItems.push(cleanText);
+          const roundMatch = cleanText.match(/Round\s+(\d+)/i);
+          events.push({
+            round: roundMatch ? Number(roundMatch[1]) : 1,
+            agent: extractAgentName(cleanText),
+            tag: extractTag(cleanText),
+            summary: cleanText
+          });
+        }
+      }
+
+      const numberedEvents = events.map((ev, i) => ({ ...ev, step: i + 1 }));
+      return { events: numberedEvents, embeddedScenario, rawItems };
+    }
+
+    function formatDayHeading(dateStr) {
+      if (!dateStr) return "";
+      const d = new Date(`${dateStr}T00:00:00`);
+      return Number.isNaN(d.getTime()) ? dateStr : d.toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "numeric", year: "numeric" });
+    }
+
+    function renderReportIntoPage(data, fallbackTravelers) {
+      const { events, embeddedScenario, rawItems } = parseTraceString(data.trace);
+      const travelersList = (embeddedScenario && Array.isArray(embeddedScenario.travelers) && embeddedScenario.travelers.length)
+        ? embeddedScenario.travelers
+        : (Array.isArray(lastSentPayload?.travelers) && lastSentPayload.travelers.length
+            ? lastSentPayload.travelers
+            : (Array.isArray(fallbackTravelers) ? fallbackTravelers : []));
+      const nameMap = {};
+      travelersList.forEach((t) => { if (t && t.id) nameMap[t.id] = t.name || t.id; });
+
+      const chips = (ids) => {
+        const arr = Array.isArray(ids) ? ids : [];
+        if (!arr.length) return "";
+        if (travelersList.length > 0 && arr.length === travelersList.length) return `<span class="tag">כולם (${arr.length})</span>`;
+        return arr.map((id) => `<span class="tag ghost">${escHtml(nameMap[id] || id)}</span>`).join("");
+      };
+
+      const rawDetails = (label, payload) => `
+        <details class="raw">
+          <summary>JSON מקורי · <code>${escHtml(label)}</code></summary>
+          <pre>${escHtml(typeof payload === "string" ? payload : JSON.stringify(payload, null, 2))}</pre>
+        </details>`;
+
+      const transport = data.transport || {};
+      const lodgingArr = Array.isArray(data.lodging) ? data.lodging : (data.lodging ? [data.lodging] : []);
+      const days = Array.isArray(data.days) ? data.days : [];
+      const budgetVal =
+        embeddedScenario?.group_budget_ils ??
+        lastSentPayload?.group_budget_ils ??
+        document.getElementById("groupBudget")?.value;
+      const reportTitle =
+        embeddedScenario?.title ||
+        lastSentPayload?.title ||
+        "תוכנית טיול מפורקת";
+
+      const truncatedBanner = data.traceTruncated
+        ? `<div class="warn-banner">אזהרה: התגובה מ-Make לא עברה <code>JSON.parse</code> מלא — כנראה ש-<code>trace</code> נקטע או מכיל גרשיים כפולים לא מוברחים ב-<code>WebhookRespond</code> ב-Make.</div>`
+        : "";
+
+      const fullJsonDisplay = lastRawResponseText
+        ? (() => {
+            const p = safeJsonParse(lastRawResponseText);
+            return p.ok ? JSON.stringify(p.value, null, 2) : lastRawResponseText;
+          })()
+        : JSON.stringify(data, null, 2);
+
+      document.getElementById("reportContent").innerHTML = `
+        <section class="panel" style="margin-bottom:16px;">
+          <div style="font-size:0.8rem;color:var(--muted);direction:ltr;text-align:right;">${escHtml(data.run_id || "")}</div>
+          <h2 style="margin:4px 0 0;color:var(--brand);">${escHtml(reportTitle)}</h2>
+        </section>
+
+        <div class="stats">
+          <div class="stat"><small>סטטוס</small><strong>${escHtml(data.status || "—")}</strong></div>
+          <div class="stat"><small>תקציב</small><strong>₪${escHtml(Number(budgetVal || 0).toLocaleString("he-IL"))}</strong></div>
+          <div class="stat"><small>תקציב / סכמה</small><strong>${data.budget_ok ? "תקין" : "חריגה"} · ${data.schema_ok ? "תקין" : "שגיאה"}</strong></div>
+          <div class="stat"><small>מטיילים</small><strong>${escHtml(travelersList.map((t) => t.name || t.id).join(", ") || "—")}</strong></div>
+        </div>
+
+        <section class="panel" style="margin-bottom:16px;">
+          <div class="panel-title">תחבורה</div>
+          <div class="cols">
+            ${transport.outbound ? `<div class="card"><div class="head"><strong>הלוך</strong><span class="code">${escHtml(transport.outbound.id)}</span></div><div>${escHtml(transport.outbound.notes || "")}</div><div class="muted" dir="ltr" style="text-align:right;">${escHtml(transport.outbound.departure)} &rarr; ${escHtml(transport.outbound.arrival)}</div><div class="tags">${chips(transport.outbound.traveler_ids)}</div></div>` : ""}
+            ${transport.return ? `<div class="card"><div class="head"><strong>חזור</strong><span class="code">${escHtml(transport.return.id)}</span></div><div>${escHtml(transport.return.notes || "")}</div><div class="muted" dir="ltr" style="text-align:right;">${escHtml(transport.return.departure)} &rarr; ${escHtml(transport.return.arrival)}</div><div class="tags">${chips(transport.return.traveler_ids)}</div></div>` : ""}
+          </div>
+          ${rawDetails("transport", transport)}
+        </section>
+
+        <section class="panel" style="margin-bottom:16px;">
+          <div class="panel-title">לינה</div>
+          <div class="cols">
+            ${lodgingArr.map((l, i) => `<div class="card"><div class="head"><strong>${escHtml(l.hotel_id || "")}</strong><span class="code">${escHtml(l.room_id || "")}</span></div><div class="muted">${escHtml(l.restriction_notes || "")}</div><div class="muted" dir="ltr" style="text-align:right;">${escHtml(l.check_in)} &ndash; ${escHtml(l.check_out)}</div><div class="tags">${chips(l.traveler_ids)}</div>${rawDetails(`lodging[${i}]`, l)}</div>`).join("")}
+          </div>
+        </section>
+
+        <section class="panel" style="margin-bottom:16px;">
+          <div class="panel-title">לו״ז יומי</div>
+          ${days.map((d, idx) => `<div style="font-weight:700;color:var(--brand);margin-bottom:6px;">${escHtml(formatDayHeading(d.date))}</div><div class="day-grid">${(d.items || []).map((it) => `<div class="slot"><span class="time">${escHtml(it.start_time)}–${escHtml(it.end_time)}</span><strong>${escHtml(it.title)}</strong>${it.notes ? `<div class="muted">${escHtml(it.notes)}</div>` : ""}<div class="tags">${chips(it.traveler_ids)}${it.activity_id ? `<span class="code">${escHtml(it.activity_id)}</span>` : ""}</div></div>`).join("")}</div>${rawDetails(`days[${idx}]`, d)}`).join("")}
+        </section>
+
+        <section class="panel" style="margin-bottom:16px;">
+          <div class="panel-title">יומן ריצה (trace)</div>
+          ${truncatedBanner}
+          ${events.map((ev) => `<div class="trace-step"><div class="num">${ev.step}</div><div><div class="head"><strong>${escHtml(ev.agent)}</strong><span class="code">round ${ev.round} · ${escHtml(ev.tag)}</span></div><div class="muted">${escHtml(ev.summary)}</div></div></div>`).join("") || `<div class="muted">אין רשומות.</div>`}
+          ${rawDetails("trace", rawItems.length ? rawItems : data.trace)}
+        </section>
+
+        <section class="panel no-print">
+          <div class="panel-title">JSON מלא שחזר מ-Make</div>
+          <div class="actions" style="margin-top:0;margin-bottom:10px;">
+            <button type="button" class="btn-secondary" onclick="copyFullResponse(this)">העתק JSON מלא</button>
+            <button type="button" class="btn-secondary" onclick="downloadFullResponse()">הורד JSON מלא</button>
+          </div>
+          <pre id="fullJsonPre">${escHtml(fullJsonDisplay)}</pre>
+        </section>
+      `;
+    }
+
+    function showReportView(pushHistory = true) {
+      if (!lastParsedResponse) return;
+      renderReportIntoPage(lastParsedResponse, getTravelersFromForm());
+      document.getElementById("formView").style.display = "none";
+      document.getElementById("reportView").style.display = "block";
+      if (pushHistory) {
+        history.pushState({ view: "report" }, "", "#report");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showFormView() {
+      document.getElementById("reportView").style.display = "none";
+      document.getElementById("formView").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBackToForm() {
+      if (location.hash === "#report") {
+        history.back();
+      } else {
+        showFormView();
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      if (location.hash === "#report" && lastParsedResponse) {
+        showReportView(false);
+      } else {
+        showFormView();
+      }
+    });
+
+    async function sendWebhook() {
+      if (isSending) return;
+      const url = document.getElementById("webhookUrl").value.trim();
+      if (!url) { setStatus("err", "נא להזין כתובת Webhook של Make."); return; }
+
+      const freshRunId = generateRunId();
+      document.getElementById("runId").value = freshRunId;
+
+      let payloadObj;
+      try {
+        if (currentTab === "json") {
+          const parsedRes = safeJsonParse(document.getElementById("rawJson").value);
+          if (!parsedRes.ok) throw new Error("תחביר JSON לא תקין");
+          payloadObj = normalizeIncomingJson(parsedRes.value, freshRunId);
+          document.getElementById("rawJson").value = JSON.stringify(payloadObj, null, 2);
+        } else {
+          payloadObj = buildPayloadFromForm(freshRunId);
+        }
+      } catch (err) {
+        setStatus("err", `JSON לא תקין: ${err.message}`);
+        return;
+      }
+
+      lastSentPayload = payloadObj;
+      saveState();
+      setBusy(true);
+      setStatus("warn", `נשלחה בקשה (${freshRunId}) — ממתין לתגובה מ-Make...`);
+
+      activeController = new AbortController();
+      const timeoutId = setTimeout(() => activeController.abort(), REQUEST_TIMEOUT_MS);
+
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payloadObj),
+          signal: activeController.signal
+        });
+        const text = await res.text();
+        lastRawResponseText = text;
+        let parsed = null;
+        try { parsed = parseMakeResponse(text); } catch {}
+
+        if (!res.ok) {
+          document.getElementById("openReportBtn").style.display = "none";
+          setStatus("err", `שגיאת שרת (HTTP ${res.status}) · ${freshRunId}`);
+        } else if (!text.trim() || text.trim().toLowerCase() === "accepted") {
+          document.getElementById("openReportBtn").style.display = "none";
+          setStatus("warn", `HTTP 200 (Accepted) — חסר Webhook response בסוף התרחיש ב-Make · ${freshRunId}`);
+        } else if (parsed) {
+          lastParsedResponse = parsed;
+          document.getElementById("openReportBtn").style.display = "inline-block";
+          setStatus(
+            parsed.traceTruncated ? "warn" : "ok",
+            parsed.traceTruncated
+              ? `התקבלה תשובה (HTTP ${res.status}) עם trace חתוך/לא תקין ב-Make · ${freshRunId}`
+              : `התקבלה תשובה (HTTP ${res.status}) · ${freshRunId}`
+          );
+          showReportView(true);
+        } else {
+          document.getElementById("openReportBtn").style.display = "none";
+          setStatus("warn", `התקבלה תשובה אך לא זוהה מבנה טיול תקין · ${freshRunId}`);
+        }
+      } catch (err) {
+        const isAbort = err && err.name === "AbortError";
+        document.getElementById("openReportBtn").style.display = "none";
+        setStatus("err", isAbort ? `הבקשה בוטלה / עבר זמן ההמתנה · ${freshRunId}` : `שגיאת רשת או CORS · ${freshRunId}`);
+      } finally {
+        clearTimeout(timeoutId);
+        activeController = null;
+        setBusy(false);
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (isSending && e.key === "Enter" && e.target.tagName !== "TEXTAREA") e.preventDefault();
+    });
+    document.addEventListener("input", saveState);
+    loadState();
+  </script>
+</body>
+</html>

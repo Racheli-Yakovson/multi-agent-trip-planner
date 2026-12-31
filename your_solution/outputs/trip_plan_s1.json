@@ -1,0 +1,254 @@
+{
+  "run_id": "run_1f58654b-c3f9-4b61-ba58-f4c742a3ea67",
+  "scenario_id": "s1",
+  "status": "approved",
+  "budget_ok": true,
+  "schema_ok": true,
+  "budget": {
+    "total": 33025,
+    "lodging": 10800,
+    "transport": 14000,
+    "activities": 8225,
+    "per_traveler": "{\"noa\":1645,\"dana\":1645,\"itai\":1645,\"ran\":1645,\"yael\":1645}"
+  },
+  "transport": {
+    "outbound": {
+      "id": "T-LON-F1",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "departure": "07:00",
+      "arrival": "10:30",
+      "notes": "טיסה ללונדון"
+    },
+    "return": {
+      "id": "T-LON-R2",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "departure": "17:30",
+      "arrival": "23:00",
+      "notes": "טיסה מלונדון"
+    }
+  },
+  "lodging": [
+    {
+      "hotel_id": "H-LON-1",
+      "room_id": "double",
+      "check_in": "2027-03-07",
+      "check_out": "2027-03-11",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "restriction_notes": "מלון נגיש עם מעלית המותאם לקבוצה"
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-07",
+      "items": [
+        {
+          "activity_id": "A-LON-01",
+          "title": "המוזיאון הבריטי",
+          "start_time": "12:00",
+          "end_time": "15:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "פעילות ראשונה לאחר ההגעה"
+        },
+        {
+          "activity_id": "A-LON-05",
+          "title": "מסעדה הודית צמחונית",
+          "start_time": "18:00",
+          "end_time": "19:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "ארוחת ערב"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-08",
+      "items": [
+        {
+          "activity_id": "A-LON-02",
+          "title": "גני קיו",
+          "start_time": "10:00",
+          "end_time": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "סיור טבע בבוקר"
+        },
+        {
+          "activity_id": "A-LON-06",
+          "title": "סטייקהאוס בפאב",
+          "start_time": "13:30",
+          "end_time": "15:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "ארוחת צהריים"
+        },
+        {
+          "activity_id": "A-LON-07",
+          "title": "מופע בווסט אנד",
+          "start_time": "19:30",
+          "end_time": "22:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "בילוי ערב"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-09",
+      "items": [
+        {
+          "activity_id": "A-LON-03",
+          "title": "מגדל לונדון",
+          "start_time": "10:00",
+          "end_time": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "סיור היסטורי"
+        },
+        {
+          "activity_id": "A-LON-05",
+          "title": "מסעדה הודית צמחונית",
+          "start_time": "13:30",
+          "end_time": "15:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "ארוחת צהריים"
+        },
+        {
+          "activity_id": "A-LON-08",
+          "title": "בר קוקטיילים בסוהו",
+          "start_time": "20:00",
+          "end_time": "22:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "חיי לילה"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-10",
+      "items": [
+        {
+          "activity_id": "A-LON-04",
+          "title": "הייד פארק וגני קנסינגטון",
+          "start_time": "10:00",
+          "end_time": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "טיול פארק"
+        },
+        {
+          "activity_id": "A-LON-06",
+          "title": "סטייקהאוס בפאב",
+          "start_time": "13:30",
+          "end_time": "15:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "ארוחת צהריים"
+        },
+        {
+          "activity_id": "A-LON-09",
+          "title": "שייט בתמזה",
+          "start_time": "15:30",
+          "end_time": "17:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "שייט רגוע"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-11",
+      "items": [
+        {
+          "activity_id": "A-LON-10",
+          "title": "שוק קמדן",
+          "start_time": "10:00",
+          "end_time": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "notes": "סיור בשוק לקראת סיום הטיול"
+        }
+      ]
+    }
+  ],
+  "tradeoffs": "היעד שנבחר הוא LON בהתאם להרשאות המטיילים (yael חסומה ל-ATH ולכן נבחר יעד חלופי מאושר LON שבו כל המטיילים במצב ok)."
+}

@@ -1,0 +1,90 @@
+{
+  "qa_status": "FAIL",
+  "violations": [
+    {
+      "type": "transport_conflict",
+      "traveler_id": "noa",
+      "date": "2027-03-14",
+      "activity_ids": [
+        "A-ETH-01"
+      ],
+      "reason": "Activity A-ETH-01 starts at 09:30, less than 60m after outbound arrival (2027-03-14T09:00)."
+    },
+    {
+      "type": "transport_conflict",
+      "traveler_id": "dana",
+      "date": "2027-03-14",
+      "activity_ids": [
+        "A-ETH-01"
+      ],
+      "reason": "Activity A-ETH-01 starts at 09:30, less than 60m after outbound arrival (2027-03-14T09:00)."
+    },
+    {
+      "type": "transport_conflict",
+      "traveler_id": "itai",
+      "date": "2027-03-14",
+      "activity_ids": [
+        "A-ETH-01"
+      ],
+      "reason": "Activity A-ETH-01 starts at 09:30, less than 60m after outbound arrival (2027-03-14T09:00)."
+    },
+    {
+      "type": "duplicate_activity",
+      "traveler_id": "noa",
+      "date": "2027-03-15",
+      "activity_ids": [
+        "A-ETH-01"
+      ],
+      "reason": "Activity A-ETH-01 (שמורת האלמוגים) appears more than once for traveler noa."
+    },
+    {
+      "type": "duplicate_activity",
+      "traveler_id": "dana",
+      "date": "2027-03-15",
+      "activity_ids": [
+        "A-ETH-01"
+      ],
+      "reason": "Activity A-ETH-01 (שמורת האלמוגים) appears more than once for traveler dana."
+    },
+    {
+      "type": "duplicate_activity",
+      "traveler_id": "itai",
+      "date": "2027-03-15",
+      "activity_ids": [
+        "A-ETH-01"
+      ],
+      "reason": "Activity A-ETH-01 (שמורת האלמוגים) appears more than once for traveler itai."
+    },
+    {
+      "type": "time_overlap",
+      "traveler_id": "noa",
+      "date": "2027-03-15",
+      "activity_ids": [
+        "A-ETH-02",
+        "A-ETH-01"
+      ],
+      "reason": "A-ETH-02 (10:00-12:00) overlaps with A-ETH-01 (11:00-13:00)."
+    },
+    {
+      "type": "time_overlap",
+      "traveler_id": "dana",
+      "date": "2027-03-15",
+      "activity_ids": [
+        "A-ETH-02",
+        "A-ETH-01"
+      ],
+      "reason": "A-ETH-02 (10:00-12:00) overlaps with A-ETH-01 (11:00-13:00)."
+    },
+    {
+      "type": "time_overlap",
+      "traveler_id": "itai",
+      "date": "2027-03-15",
+      "activity_ids": [
+        "A-ETH-02",
+        "A-ETH-01"
+      ],
+      "reason": "A-ETH-02 (10:00-12:00) overlaps with A-ETH-01 (11:00-13:00)."
+    }
+  ],
+  "revision_notes": "[transport_conflict] 2027-03-14 (noa): Activity A-ETH-01 starts at 09:30, less than 60m after outbound arrival (2027-03-14T09:00). | [transport_conflict] 2027-03-14 (dana): Activity A-ETH-01 starts at 09:30, less than 60m after outbound arrival (2027-03-14T09:00). | [transport_conflict] 2027-03-14 (itai): Activity A-ETH-01 starts at 09:30, less than 60m after outbound arrival (2027-03-14T09:00). | [duplicate_activity] 2027-03-15 (noa): Activity A-ETH-01 (שמורת האלמוגים) appears more than once for traveler noa. | [duplicate_activity] 2027-03-15 (dana): Activity A-ETH-01 (שמורת האלמוגים) appears more than once for traveler dana. | [duplicate_activity] 2027-03-15 (itai): Activity A-ETH-01 (שמורת האלמוגים) appears more than once for traveler itai. | [time_overlap] 2027-03-15 (noa): A-ETH-02 (10:00-12:00) overlaps with A-ETH-01 (11:00-13:00). | [time_overlap] 2027-03-15 (dana): A-ETH-02 (10:00-12:00) overlaps with A-ETH-01 (11:00-13:00). | [time_overlap] 2027-03-15 (itai): A-ETH-02 (10:00-12:00) overlaps with A-ETH-01 (11:00-13:00)."
+}

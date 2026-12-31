@@ -1,0 +1,89 @@
+{
+  "run_id": "test-agent4-eth-fail-01",
+  "traveler_ids": ["noa", "dana", "itai"],
+  "budget_caps": {
+    "group_max": 12000,
+    "per_traveler": {
+      "noa": 4500,
+      "dana": 4500,
+      "itai": 4500
+    }
+  },
+  "catalog": {
+    "transport": [
+      { "id": "T-ETH-OUT-1", "price": 600, "pricing_mode": "per_person" },
+      { "id": "T-ETH-RET-1", "price": 600, "pricing_mode": "per_person" }
+    ],
+    "hotels": [
+      { "hotel_id": "H-ETH-1", "room_id": "double", "price": 2400, "pricing_mode": "flat" }
+    ],
+    "activities": [
+      { "activity_id": "A-ETH-01", "price": 300, "pricing_mode": "per_person" },
+      { "activity_id": "A-ETH-02", "price": 150, "pricing_mode": "per_person" },
+      { "activity_id": "A-ETH-03", "price": 450, "pricing_mode": "per_person" }
+    ]
+  },
+  "itinerary": {
+    "transport": {
+      "outbound": {
+        "id": "T-ETH-OUT-1",
+        "traveler_ids": ["noa", "dana", "itai"],
+        "departure": "2027-03-14T08:00",
+        "arrival": "2027-03-14T09:00"
+      },
+      "return": {
+        "id": "T-ETH-RET-1",
+        "traveler_ids": ["noa", "dana", "itai"],
+        "departure": "2027-03-16T19:00",
+        "arrival": "2027-03-16T20:00"
+      }
+    },
+    "lodging": [
+      {
+        "hotel_id": "H-ETH-1",
+        "room_id": "double",
+        "check_in": "2027-03-14",
+        "check_out": "2027-03-16",
+        "traveler_ids": ["noa", "dana", "itai"]
+      }
+    ],
+    "days": [
+      {
+        "date": "2027-03-14",
+        "items": [
+          {
+            "activity_id": "A-ETH-01",
+            "title": "שמורת האלמוגים",
+            "start_time": "10:30",
+            "end_time": "12:30",
+            "traveler_ids": ["noa", "dana", "itai"]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "items": [
+          {
+            "activity_id": "A-ETH-02",
+            "title": "טיילת החוף הצפוני",
+            "start_time": "10:00",
+            "end_time": "12:00",
+            "traveler_ids": ["noa", "dana", "itai"]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-16",
+        "items": [
+          {
+            "activity_id": "A-ETH-03",
+            "title": "המצפה התת-ימי",
+            "start_time": "10:00",
+            "end_time": "12:00",
+            "traveler_ids": ["noa", "dana", "itai"]
+          }
+        ]
+      }
+    ]
+  }
+}

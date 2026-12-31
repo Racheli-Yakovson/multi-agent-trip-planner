@@ -1,0 +1,14 @@
+{
+  "run_id": "run_12ffdb12-ce58-4081-8169-0dcdae9099b8",
+  "scenario_id": "s3",
+  "status": "approved",
+  "trace": [
+    "agent_1: PASS | eligible=ETH,LON",
+    "Round 1 agent_2: DONE",
+    "Round 1 agent_3: PASS",
+    "Round 1 agent_4: FAIL",
+    "Round 2 agent_2: DONE",
+    "Round 2 agent_3: PASS",
+    "Round 2 agent_4: APPROVED"
+  ]
+}

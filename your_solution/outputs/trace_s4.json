@@ -1,0 +1,17 @@
+{
+  "run_id": "run_2d99b12c-c7b1-4433-964e-5075437224db",
+  "scenario_id": "s4",
+  "status": "budget_or_schema_failed_max_retries",
+  "trace": [
+    "agent_1: PASS | eligible=LON",
+    "Round 1 agent_2: DONE",
+    "Round 1 agent_3: PASS",
+    "Round 1 agent_4: FAIL",
+    "Round 2 agent_2: DONE",
+    "Round 2 agent_3: PASS",
+    "Round 2 agent_4: FAIL",
+    "Round 3 agent_2: DONE",
+    "Round 3 agent_3: PASS",
+    "Round 3 agent_4: FAIL"
+  ]
+}

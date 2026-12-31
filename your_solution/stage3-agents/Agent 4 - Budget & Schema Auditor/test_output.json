@@ -1,0 +1,46 @@
+{
+  "budget_ok": false,
+  "schema_ok": false,
+  "budget": {
+    "total": 1200,
+    "lodging": 0,
+    "transport": 1200,
+    "activities": 0,
+    "per_traveler": "{\"noa\":400,\"dana\":400,\"itai\":400}"
+  },
+  "violations": [
+    {
+      "type": "unverified_zero_or_missing_price",
+      "field": "lodging[0].hotel_id",
+      "traveler_id": "all",
+      "expected": "valid hotel price & nights",
+      "actual": "missing_or_zero",
+      "reason": "Lodging cost could not be verified from catalog for H-ETH-1."
+    },
+    {
+      "type": "unverified_zero_or_missing_price",
+      "field": "days[0].items[0].activity_id",
+      "traveler_id": "noa,dana,itai",
+      "expected": "catalog price for A-ETH-01",
+      "actual": "missing_or_zero",
+      "reason": "Activity A-ETH-01 missing verified price in catalog."
+    },
+    {
+      "type": "unverified_zero_or_missing_price",
+      "field": "days[1].items[0].activity_id",
+      "traveler_id": "noa,dana,itai",
+      "expected": "catalog price for A-ETH-02",
+      "actual": "missing_or_zero",
+      "reason": "Activity A-ETH-02 missing verified price in catalog."
+    },
+    {
+      "type": "unverified_zero_or_missing_price",
+      "field": "days[2].items[0].activity_id",
+      "traveler_id": "noa,dana,itai",
+      "expected": "catalog price for A-ETH-03",
+      "actual": "missing_or_zero",
+      "reason": "Activity A-ETH-03 missing verified price in catalog."
+    }
+  ],
+  "revision_notes": "[unverified_zero_or_missing_price] lodging[0].hotel_id (all): Lodging cost could not be verified from catalog for H-ETH-1. | [unverified_zero_or_missing_price] days[0].items[0].activity_id (noa,dana,itai): Activity A-ETH-01 missing verified price in catalog. | [unverified_zero_or_missing_price] days[1].items[0].activity_id (noa,dana,itai): Activity A-ETH-02 missing verified price in catalog. | [unverified_zero_or_missing_price] days[2].items[0].activity_id (noa,dana,itai): Activity A-ETH-03 missing verified price in catalog."
+}
