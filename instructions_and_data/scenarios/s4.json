@@ -62,6 +62,9 @@
       "personal_budget_ils": 4500,
       "wishes": [],
       "notes": "תקציב אישי מוגבל"
+    },
+    {
+      "id": "yael",
       "name": "יעל",
       "passport_expires": "2027-05-20",
       "max_steps": null,
