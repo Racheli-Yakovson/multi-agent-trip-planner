@@ -1,11 +1,30 @@
-{
-  "run_id": "run_1f58654b-c3f9-4b61-ba58-f4c742a3ea67",
-  "scenario_id": "s1",
-  "status": "approved",
-  "trace": [
-    "agent_1: PASS | eligible=ETH,LON",
-    "Round 1 agent_2: DONE",
-    "Round 1 agent_3: PASS",
-    "Round 1 agent_4: APPROVED"
-  ]
-}
+[
+  {
+    "step": 1,
+    "agent": "agent_1",
+    "action": "approve",
+    "summary": "PASS | eligible=ETH,LON",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "agent_2",
+    "action": "propose",
+    "summary": "DONE",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "agent_3",
+    "action": "approve",
+    "summary": "PASS",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "agent_4",
+    "action": "approve",
+    "summary": "APPROVED",
+    "round": 1
+  }
+]
