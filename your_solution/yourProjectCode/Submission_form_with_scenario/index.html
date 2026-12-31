@@ -146,7 +146,48 @@
     .live-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .muted-note { color: var(--muted); font-size: 0.9rem; }
 
-    /* Report View inside the same page (supports Back button) */
+    .escalation-box {
+      background: #fff7ed;
+      border: 2px solid #ea580c;
+      border-right-width: 6px;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      color: #431407;
+    }
+    .escalation-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #9a3412;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .escalation-question {
+      background: #ffedd5;
+      border: 1px solid #fb923c;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0 12px;
+      font-weight: 700;
+      color: #7c2d12;
+    }
+    .alt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .alt-card {
+      background: #ffffff;
+      border: 1px solid #fdba74;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
     #reportView { display: none; }
     .report-toolbar {
       display: flex;
@@ -156,10 +197,10 @@
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .stat { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--brand); border-radius: 8px; padding: 12px 14px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--brand); border-radius: 8px; padding: 12px 14px; min-width: 0; }
     .stat small { color: var(--muted); display: block; font-size: 0.78rem; }
-    .stat strong { font-size: 1.05rem; }
+    .stat strong { font-size: 0.98rem; overflow-wrap: anywhere; word-break: break-word; display: block; }
     .warn-banner { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #edd5a3; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-weight: 600; font-size: 0.9rem; }
     .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
     .card { background: var(--tint); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
@@ -192,7 +233,6 @@
   </header>
 
   <main class="shell">
-    <!-- FORM VIEW -->
     <div id="formView">
       <section class="panel" style="margin-bottom:18px;">
         <div class="panel-title">חיבור ומזהה ריצה</div>
@@ -277,7 +317,6 @@
       </section>
     </div>
 
-    <!-- REPORT VIEW (same tab, full browser Back support) -->
     <div id="reportView">
       <div class="report-toolbar no-print">
         <button type="button" class="btn-secondary" onclick="goBackToForm()">→ חזרה לטופס</button>
@@ -671,6 +710,44 @@
       return res ? res.obj : null;
     }
 
+    function formatTraceToObjects(traceInput) {
+      let traceArray = [];
+      if (Array.isArray(traceInput)) {
+        traceArray = traceInput;
+      } else if (typeof traceInput === "string" && traceInput.trim()) {
+        traceArray = traceInput.split("||").map((s) => s.trim()).filter(Boolean);
+      } else {
+        return [];
+      }
+
+      return traceArray.map((entry, index) => {
+        if (entry && typeof entry === "object" && "step" in entry && "agent" in entry) {
+          return entry;
+        }
+        const text = String(entry).trim();
+        const roundMatch = text.match(/Round\s+(\d+)/i);
+        const round = roundMatch ? Number(roundMatch[1]) : 1;
+        const agentMatch = text.match(/(agent_\d+|[a-zA-Z_]+):/i);
+        const agent = agentMatch ? agentMatch[1] : "unknown";
+        const parts = text.split(":");
+        const summary = parts.length > 1 ? parts.slice(1).join(":").trim() : text;
+
+        let action = "propose";
+        const upperSummary = summary.toUpperCase();
+        if (upperSummary.includes("VETO") || upperSummary.includes("FAIL") || upperSummary.includes("REJECT")) {
+          action = "veto";
+        } else if (upperSummary.includes("REVISE") || upperSummary.includes("RETRY") || upperSummary.includes("FIX")) {
+          action = "revise";
+        } else if (upperSummary.includes("APPROV") || upperSummary.includes("PASS")) {
+          action = "approve";
+        } else if (upperSummary.includes("DONE")) {
+          action = "propose";
+        }
+
+        return { step: index + 1, agent, action, summary, round };
+      });
+    }
+
     function parseMakeResponse(rawText) {
       const trimmed = String(rawText ?? "").trim();
       if (!trimmed) throw new Error("תגובה ריקה");
@@ -687,7 +764,6 @@
       const transport = extractFieldJson(trimmed, "transport");
       const lodging = extractFieldJson(trimmed, "lodging");
       const days = extractFieldJson(trimmed, "days");
-
       const traceObj = extractFieldJson(trimmed, "trace");
       let trace = "";
       let traceTruncated = false;
@@ -742,13 +818,24 @@
     function extractTag(text) {
       const t = String(text ?? "");
       if (/\bapproved\b/i.test(t)) return "approved";
-      if (/\bfail(ed)?\b|\bblocked\b/i.test(t)) return "fail";
+      if (/\bfail(ed)?\b|\bblocked\b|\bveto\b/i.test(t)) return "fail";
       if (/\bpass\b/i.test(t)) return "pass";
       if (/\bdone\b/i.test(t)) return "done";
       return "note";
     }
 
     function parseTraceString(traceRaw) {
+      if (Array.isArray(traceRaw)) {
+        const events = traceRaw.map((ev, i) => ({
+          step: ev.step ?? i + 1,
+          round: ev.round ?? 1,
+          agent: ev.agent || "agent",
+          tag: ev.action || "note",
+          summary: ev.summary || String(ev)
+        }));
+        return { events, embeddedScenario: null, rawItems: traceRaw };
+      }
+
       const rawStr = unescapeJsonSlashes(String(traceRaw ?? "")).trim();
       if (!rawStr) return { events: [], embeddedScenario: null, rawItems: [] };
 
@@ -764,10 +851,8 @@
         while (cursor < seg.length) {
           const braceIdx = seg.indexOf("{", cursor);
           if (braceIdx === -1) break;
-
           const extracted = extractBalancedJson(seg, braceIdx);
           if (!extracted) break;
-
           foundAny = true;
           const obj = extracted.obj;
           rawItems.push(obj);
@@ -815,6 +900,79 @@
       return { events: numberedEvents, embeddedScenario, rawItems };
     }
 
+    function detectThreeRoundsFailed(data, events) {
+      const statusStr = String(data?.status ?? "").toLowerCase();
+      if (
+        data?.all_rounds_failed === true ||
+        Number(data?.failed_rounds) >= 3 ||
+        statusStr.includes("max_retries") ||
+        statusStr.includes("failed") ||
+        statusStr.includes("infeasible") ||
+        (Array.isArray(data?.alternatives) && data.alternatives.length > 0 && Boolean(data?.question_for_human))
+      ) {
+        return true;
+      }
+
+      const byRound = new Map();
+      for (const ev of events) {
+        const r = Number(ev.round ?? 1);
+        if (!byRound.has(r)) byRound.set(r, []);
+        byRound.get(r).push(ev);
+      }
+
+      if (byRound.size >= 3) {
+        const failedRoundsCount = [...byRound.values()].filter((evs) =>
+          evs.some((e) => ["veto", "fail", "blocked", "error"].includes(String(e.tag || "").toLowerCase()))
+        ).length;
+        if (failedRoundsCount >= 3) return true;
+      }
+
+      return false;
+    }
+
+    function buildHumanEscalation(data, events, allThreeRoundsFailed) {
+      if (!allThreeRoundsFailed) return null;
+
+      const rawAlts = Array.isArray(data?.alternatives)
+        ? data.alternatives
+        : Array.isArray(data?.options)
+          ? data.options
+          : Array.isArray(data?.fallback_options)
+            ? data.fallback_options
+            : [];
+
+      const alternatives = rawAlts.slice(0, 2).map((alt, i) => {
+        if (typeof alt === "string") {
+          return { title: `חלופה ${i + 1}`, details: alt, relaxes: [] };
+        }
+        return {
+          title: alt?.option || alt?.title || alt?.name || alt?.id || `חלופה ${i + 1}`,
+          details: alt?.description || alt?.summary || alt?.reason || "",
+          relaxes: Array.isArray(alt?.relaxes) ? alt.relaxes : []
+        };
+      });
+
+      const question =
+        data?.question_for_human ||
+        data?.question ||
+        data?.escalation?.question ||
+        "המסלול לא עמד בתקציב או בסכמה אחרי 3 ניסיונות. איזה אילוץ תרצי לרכך?";
+
+      const violations = Array.isArray(data?.violated_constraints) ? data.violated_constraints : [];
+      const message =
+        violations.map((v) => v?.reason).filter(Boolean).join(" · ") ||
+        (typeof data?.escalation === "object" && (data.escalation.message || data.escalation.reason)) ||
+        "כל 3 הסבבים נכשלו ולא ניתן להפיק תוכנית אוטומטית.";
+
+      return {
+        assignee: "נועה",
+        question,
+        message,
+        violations,
+        alternatives
+      };
+    }
+
     function formatDayHeading(dateStr) {
       if (!dateStr) return "";
       const d = new Date(`${dateStr}T00:00:00`);
@@ -823,6 +981,9 @@
 
     function renderReportIntoPage(data, fallbackTravelers) {
       const { events, embeddedScenario, rawItems } = parseTraceString(data.trace);
+      const allThreeRoundsFailed = detectThreeRoundsFailed(data, events);
+      const escalation = buildHumanEscalation(data, events, allThreeRoundsFailed);
+
       const travelersList = (embeddedScenario && Array.isArray(embeddedScenario.travelers) && embeddedScenario.travelers.length)
         ? embeddedScenario.travelers
         : (Array.isArray(lastSentPayload?.travelers) && lastSentPayload.travelers.length
@@ -848,6 +1009,7 @@
       const lodgingArr = Array.isArray(data.lodging) ? data.lodging : (data.lodging ? [data.lodging] : []);
       const days = Array.isArray(data.days) ? data.days : [];
       const budgetVal =
+        data?.budget?.total ??
         embeddedScenario?.group_budget_ils ??
         lastSentPayload?.group_budget_ils ??
         document.getElementById("groupBudget")?.value;
@@ -860,12 +1022,66 @@
         ? `<div class="warn-banner">אזהרה: התגובה מ-Make לא עברה <code>JSON.parse</code> מלא — כנראה ש-<code>trace</code> נקטע או מכיל גרשיים כפולים לא מוברחים ב-<code>WebhookRespond</code> ב-Make.</div>`
         : "";
 
-      const fullJsonDisplay = lastRawResponseText
-        ? (() => {
-            const p = safeJsonParse(lastRawResponseText);
-            return p.ok ? JSON.stringify(p.value, null, 2) : lastRawResponseText;
-          })()
-        : JSON.stringify(data, null, 2);
+      const escalationHtml = escalation
+        ? `
+          <section id="humanEscalationBox" class="escalation-box">
+            <div class="escalation-title">
+              <span>פנייה ל${escHtml(escalation.assignee)} — כל 3 הסבבים נכשלו (${escalation.alternatives.length} חלופות לבחירה)</span>
+              <span class="code">HUMAN ESCALATION · 3 ROUNDS FAILED</span>
+            </div>
+            <div>${escHtml(escalation.message)}</div>
+            ${escalation.violations.length ? `
+              <div class="tags" style="margin-top:8px;">
+                ${escalation.violations.map((v) => `<span class="tag ghost">${escHtml(v.type || "")}: ${escHtml(v.actual ?? "")} / ${escHtml(v.expected ?? "")}</span>`).join("")}
+              </div>
+            ` : ""}
+            <div class="escalation-question">שאלה ל${escHtml(escalation.assignee)}: ${escHtml(escalation.question)}</div>
+            <div class="alt-grid">
+              ${escalation.alternatives.map((alt, i) => `
+                <div class="alt-card">
+                  <div class="head"><strong>חלופה ${i + 1}: ${escHtml(alt.title)}</strong></div>
+                  ${alt.details ? `<div class="muted">${escHtml(alt.details)}</div>` : ""}
+                  ${alt.relaxes.length ? `<div class="tags">${alt.relaxes.map((r) => `<span class="tag ghost">${escHtml(r)}</span>`).join("")}</div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        `
+        : "";
+
+      const tripSectionsHtml = allThreeRoundsFailed
+        ? ""
+        : `
+          <div class="stats">
+            <div class="stat"><small>סטטוס</small><strong>${escHtml(data.status || "—")}</strong></div>
+            <div class="stat"><small>תקציב</small><strong>₪${escHtml(Number(budgetVal || 0).toLocaleString("he-IL"))}</strong></div>
+            <div class="stat"><small>תקציב / סכמה</small><strong>${data.budget_ok ? "תקין" : "חריגה"} · ${data.schema_ok ? "תקין" : "שגיאה"}</strong></div>
+            <div class="stat"><small>מטיילים</small><strong>${escHtml(travelersList.map((t) => t.name || t.id).join(", ") || "—")}</strong></div>
+          </div>
+
+          <section class="panel" style="margin-bottom:16px;">
+            <div class="panel-title">תחבורה</div>
+            <div class="cols">
+              ${transport.outbound ? `<div class="card"><div class="head"><strong>הלוך</strong><span class="code">${escHtml(transport.outbound.id)}</span></div><div>${escHtml(transport.outbound.notes || "")}</div><div class="muted" dir="ltr" style="text-align:right;">${escHtml(transport.outbound.departure)} &rarr; ${escHtml(transport.outbound.arrival)}</div><div class="tags">${chips(transport.outbound.traveler_ids)}</div></div>` : ""}
+              ${transport.return ? `<div class="card"><div class="head"><strong>חזור</strong><span class="code">${escHtml(transport.return.id)}</span></div><div>${escHtml(transport.return.notes || "")}</div><div class="muted" dir="ltr" style="text-align:right;">${escHtml(transport.return.departure)} &rarr; ${escHtml(transport.return.arrival)}</div><div class="tags">${chips(transport.return.traveler_ids)}</div></div>` : ""}
+            </div>
+            ${rawDetails("transport", transport)}
+          </section>
+
+          <section class="panel" style="margin-bottom:16px;">
+            <div class="panel-title">לינה</div>
+            <div class="cols">
+              ${lodgingArr.map((l, i) => `<div class="card"><div class="head"><strong>${escHtml(l.hotel_id || "")}</strong><span class="code">${escHtml(l.room_id || "")}</span></div><div class="muted">${escHtml(l.restriction_notes || "")}</div><div class="muted" dir="ltr" style="text-align:right;">${escHtml(l.check_in)} &ndash; ${escHtml(l.check_out)}</div><div class="tags">${chips(l.traveler_ids)}</div>${rawDetails(`lodging[${i}]`, l)}</div>`).join("")}
+            </div>
+          </section>
+
+          <section class="panel" style="margin-bottom:16px;">
+            <div class="panel-title">לו״ז יומי</div>
+            ${days.map((d, idx) => `<div style="font-weight:700;color:var(--brand);margin-bottom:6px;">${escHtml(formatDayHeading(d.date))}</div><div class="day-grid">${(d.items || []).map((it) => `<div class="slot"><span class="time">${escHtml(it.start_time)}–${escHtml(it.end_time)}</span><strong>${escHtml(it.title)}</strong>${it.notes ? `<div class="muted">${escHtml(it.notes)}</div>` : ""}<div class="tags">${chips(it.traveler_ids)}${it.activity_id ? `<span class="code">${escHtml(it.activity_id)}</span>` : ""}</div></div>`).join("")}</div>${rawDetails(`days[${idx}]`, d)}`).join("")}
+          </section>
+        `;
+
+      const fullJsonDisplay = JSON.stringify(data, null, 2);
 
       document.getElementById("reportContent").innerHTML = `
         <section class="panel" style="margin-bottom:16px;">
@@ -873,33 +1089,8 @@
           <h2 style="margin:4px 0 0;color:var(--brand);">${escHtml(reportTitle)}</h2>
         </section>
 
-        <div class="stats">
-          <div class="stat"><small>סטטוס</small><strong>${escHtml(data.status || "—")}</strong></div>
-          <div class="stat"><small>תקציב</small><strong>₪${escHtml(Number(budgetVal || 0).toLocaleString("he-IL"))}</strong></div>
-          <div class="stat"><small>תקציב / סכמה</small><strong>${data.budget_ok ? "תקין" : "חריגה"} · ${data.schema_ok ? "תקין" : "שגיאה"}</strong></div>
-          <div class="stat"><small>מטיילים</small><strong>${escHtml(travelersList.map((t) => t.name || t.id).join(", ") || "—")}</strong></div>
-        </div>
-
-        <section class="panel" style="margin-bottom:16px;">
-          <div class="panel-title">תחבורה</div>
-          <div class="cols">
-            ${transport.outbound ? `<div class="card"><div class="head"><strong>הלוך</strong><span class="code">${escHtml(transport.outbound.id)}</span></div><div>${escHtml(transport.outbound.notes || "")}</div><div class="muted" dir="ltr" style="text-align:right;">${escHtml(transport.outbound.departure)} &rarr; ${escHtml(transport.outbound.arrival)}</div><div class="tags">${chips(transport.outbound.traveler_ids)}</div></div>` : ""}
-            ${transport.return ? `<div class="card"><div class="head"><strong>חזור</strong><span class="code">${escHtml(transport.return.id)}</span></div><div>${escHtml(transport.return.notes || "")}</div><div class="muted" dir="ltr" style="text-align:right;">${escHtml(transport.return.departure)} &rarr; ${escHtml(transport.return.arrival)}</div><div class="tags">${chips(transport.return.traveler_ids)}</div></div>` : ""}
-          </div>
-          ${rawDetails("transport", transport)}
-        </section>
-
-        <section class="panel" style="margin-bottom:16px;">
-          <div class="panel-title">לינה</div>
-          <div class="cols">
-            ${lodgingArr.map((l, i) => `<div class="card"><div class="head"><strong>${escHtml(l.hotel_id || "")}</strong><span class="code">${escHtml(l.room_id || "")}</span></div><div class="muted">${escHtml(l.restriction_notes || "")}</div><div class="muted" dir="ltr" style="text-align:right;">${escHtml(l.check_in)} &ndash; ${escHtml(l.check_out)}</div><div class="tags">${chips(l.traveler_ids)}</div>${rawDetails(`lodging[${i}]`, l)}</div>`).join("")}
-          </div>
-        </section>
-
-        <section class="panel" style="margin-bottom:16px;">
-          <div class="panel-title">לו״ז יומי</div>
-          ${days.map((d, idx) => `<div style="font-weight:700;color:var(--brand);margin-bottom:6px;">${escHtml(formatDayHeading(d.date))}</div><div class="day-grid">${(d.items || []).map((it) => `<div class="slot"><span class="time">${escHtml(it.start_time)}–${escHtml(it.end_time)}</span><strong>${escHtml(it.title)}</strong>${it.notes ? `<div class="muted">${escHtml(it.notes)}</div>` : ""}<div class="tags">${chips(it.traveler_ids)}${it.activity_id ? `<span class="code">${escHtml(it.activity_id)}</span>` : ""}</div></div>`).join("")}</div>${rawDetails(`days[${idx}]`, d)}`).join("")}
-        </section>
+        ${escalationHtml}
+        ${tripSectionsHtml}
 
         <section class="panel" style="margin-bottom:16px;">
           <div class="panel-title">יומן ריצה (trace)</div>
@@ -994,6 +1185,10 @@
         lastRawResponseText = text;
         let parsed = null;
         try { parsed = parseMakeResponse(text); } catch {}
+
+        if (parsed && parsed.trace) {
+          parsed.trace = formatTraceToObjects(parsed.trace);
+        }
 
         if (!res.ok) {
           document.getElementById("openReportBtn").style.display = "none";
