@@ -1,17 +1,72 @@
-{
-  "run_id": "run_846d84c0-0576-4f68-b783-e36440768893",
-  "scenario_id": "s2",
-  "status": "approved",
-  "trace": [
-    "agent_1: PASS | eligible=ETH,LON",
-    "Round 1 agent_2: DONE",
-    "Round 1 agent_3: PASS",
-    "Round 1 agent_4: FAIL",
-    "Round 2 agent_2: DONE",
-    "Round 2 agent_3: PASS",
-    "Round 2 agent_4: FAIL",
-    "Round 3 agent_2: DONE",
-    "Round 3 agent_3: PASS",
-    "Round 3 agent_4: APPROVED"
-  ]
-}
+[
+  {
+    "step": 1,
+    "agent": "agent_1",
+    "action": "approve",
+    "summary": "PASS | eligible=ETH,LON",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "agent_2",
+    "action": "propose",
+    "summary": "DONE",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "agent_3",
+    "action": "approve",
+    "summary": "PASS",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "agent_4",
+    "action": "veto",
+    "summary": "FAIL",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "agent_2",
+    "action": "propose",
+    "summary": "DONE",
+    "round": 2
+  },
+  {
+    "step": 6,
+    "agent": "agent_3",
+    "action": "approve",
+    "summary": "PASS",
+    "round": 2
+  },
+  {
+    "step": 7,
+    "agent": "agent_4",
+    "action": "veto",
+    "summary": "FAIL",
+    "round": 2
+  },
+  {
+    "step": 8,
+    "agent": "agent_2",
+    "action": "propose",
+    "summary": "DONE",
+    "round": 3
+  },
+  {
+    "step": 9,
+    "agent": "agent_3",
+    "action": "approve",
+    "summary": "PASS",
+    "round": 3
+  },
+  {
+    "step": 10,
+    "agent": "agent_4",
+    "action": "approve",
+    "summary": "APPROVED",
+    "round": 3
+  }
+]
